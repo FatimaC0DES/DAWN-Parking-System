@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check In | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+
+    <header class="dashboard-header">
+
+    <div class="dawn-logo">
+        <span class="logo-box">D</span>
+        <span>DAWN LT.</span>
+    </div>
+
+    <a href="{{ url_for('logout') }}">Log out</a>
+
+</header>
+
+<main class="dashboard-content">
+
+    <h1>Customer Check In</h1>
+    <p>Enter the customer's reservation ticket reference to retrieve their booking.</p>
+
+    <section class="checkin-container">
+
+    <form method="POST">
+
+        <label for="ticket_reference">Reservation Ticket Reference</label>
+
+        <input
+            type="text"
+            id="ticket_reference"
+            name="ticket_reference"
+            placeholder="Enter ticket reference"
+            required
+        >
+
+        <button type="submit">Search Reservation</button>
+
+    </form>
+
+</section>
+
+{% if reservation %}
+
+<section class="checkin-container reservation-details">
+
+    <h2>Reservation Found</h2>
+
+    <p><strong>Ticket Reference:</strong> {{ reservation.ticket_reference }}</p>
+
+    <p><strong>Reservation Status:</strong> {{ reservation.reservation_status }}</p>
+
+    <p><strong>Customer:</strong>
+        {% if reservation.customer %}
+            {{ reservation.customer.first_name }} {{ reservation.customer.last_name }}
+        {% else %}
+            {{ reservation.walk_in_name }}
+        {% endif %}
+    </p>
+
+    <p><strong>Phone Number:</strong>
+        {% if reservation.customer %}
+            {{ reservation.customer.phone_number or 'Not provided' }}
+        {% else %}
+            {{ reservation.walk_in_phone or 'Not provided' }}
+        {% endif %}
+    </p>
+
+    <p><strong>Vehicle Registration:</strong> {{ reservation.vehicle.license }}</p>
+
+    <p><strong>Vehicle Type:</strong> {{ reservation.vehicle.vehicle_type }}</p>
+
+    <p><strong>Parking Spot:</strong> {{ reservation.spot.spot_number }}</p>
+
+    <p><strong>Parking Floor:</strong> {{ reservation.spot.floor.floor_name }}</p>
+
+    <p><strong>Parking Fee:</strong> ₦{{ reservation.parking_fee }}</p>
+
+</section>
+
+{% endif %}
+
+</main>
+
+
+<!-- Floating Action Menu -->
+
+<div class="floating-menu">
+
+    <div class="floating-actions">
+
+    <a href="{{ url_for('attendant_checkin') }}">
+    <span class="action-content">
+        <span>Check In</span>
+        <span class="action-icon">
+            <i data-lucide="log-in"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>Check Out</span>
+        <span class="action-icon">
+            <i data-lucide="log-out"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>Create Reservation</span>
+        <span class="action-icon">
+            <i data-lucide="calendar-plus"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>My Activity</span>
+        <span class="action-icon">
+            <i data-lucide="clipboard-list"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+    <span class="action-content">
+        <span>Log Out</span>
+        <span class="action-icon">
+            <i data-lucide="power"></i>
+        </span>
+    </span>
+    </a>
+
+</div>
+
+    <button class="floating-home-button" type="button">
+    <i data-lucide="house"></i>
+    </button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,501 @@
+
+/* DAWN Dashboard - Shared Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #292331;
+
+    background: linear-gradient(
+        120deg,
+        #f4dff2,
+        #f1eafa,
+        #e5f8f1,
+        #f9eee5
+    );
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 35px;
+}
+
+.dawn-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7025f5;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.logo-box {
+    background: #7025f5;
+    color: white;
+    padding: 2px 7px;
+    font-size: 28px;
+}
+
+.menu-button {
+    background: transparent;
+    border: none;
+    color: #7025f5;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Dashboard Content */
+
+.dashboard-content {
+    padding: 35px;
+}
+
+.dashboard-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+/* Translucent Action Cards */
+
+.action-card {
+    padding: 25px;
+    min-height: 150px;
+
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(112, 37, 245, 0.09);
+    backdrop-filter: blur(12px);
+
+    text-decoration: none;
+    color: #30263d;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(112, 37, 245, 0.16);
+}
+
+.action-card h3 {
+    color: #7025f5;
+    margin-bottom: 10px;
+}
+
+/* Smaller Screens */
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        padding: 18px;
+    }
+
+    .dashboard-content {
+        padding: 22px 18px;
+    }
+
+    .dashboard-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .action-card {
+        padding: 18px;
+        min-height: 135px;
+    }
+}
+
+/* Floating Action Menu */
+
+.floating-menu {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+/* Main Home Button */
+
+.floating-home-button {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #7025f5;
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    box-shadow: 0 6px 20px rgba(112, 37, 245, 0.3);
+
+    cursor: pointer;
+}
+
+/* Floating Action Options */
+
+.floating-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.floating-actions a {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+    color: #4b2878;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.action-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Glass Label Boxes */
+
+.action-content > span:first-child {
+    padding: 12px 18px;
+
+    background: rgba(112, 37, 245, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(112, 37, 245, 0.12);
+}
+
+/* Circular Icon Buttons */
+
+.action-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(112, 37, 245, 0.16);
+    backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+
+    box-shadow: 0 5px 18px rgba(112, 37, 245, 0.12);
+}
+
+.action-icon i {
+    width: 19px;
+    height: 19px;
+    color: #7025f5;
+}
+
+/* Floating Menu Expand and Collapse */
+
+.floating-actions {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px) scale(0.95);
+
+    transition: opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0s linear 1.35s;
+}
+
+/* Show options when menu is open */
+
+.floating-menu.is-open .floating-actions {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+
+    transition: opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0s;
+}
+
+/* Home Button Hover Effect */
+
+.floating-home-button {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.floating-home-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(112, 37, 245, 0.4);
+}
+
+
+
+/* Rolling Animation for Floating Actions */
+
+.floating-actions a {
+    opacity: 0;
+    transform: translateY(65px) rotate(70deg) scale(0.35);
+    transform-origin: right center;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Roll each icon into position */
+
+.action-icon {
+    transform: rotate(540deg) scale(0.2);
+
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-menu.is-open .floating-actions a {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+}
+
+.floating-menu.is-open .action-icon {
+    transform: rotate(0deg) scale(1);
+}
+
+/* Stack expands from bottom to top */
+
+.floating-menu.is-open .floating-actions a:nth-child(1),
+.floating-menu.is-open .floating-actions a:nth-child(1) .action-icon {
+    transition-delay: 0.65s;
+}
+
+.floating-menu.is-open .floating-actions a:nth-child(2),
+.floating-menu.is-open .floating-actions a:nth-child(2) .action-icon {
+    transition-delay: 0.50s;
+}
+
+.floating-menu.is-open .floating-actions a:nth-child(3),
+.floating-menu.is-open .floating-actions a:nth-child(3) .action-icon {
+    transition-delay: 0.35s;
+}
+
+.floating-menu.is-open .floating-actions a:nth-child(4),
+.floating-menu.is-open .floating-actions a:nth-child(4) .action-icon {
+    transition-delay: 0.20s;
+}
+
+.floating-menu.is-open .floating-actions a:nth-child(5),
+.floating-menu.is-open .floating-actions a:nth-child(5) .action-icon {
+    transition-delay: 0.05s;
+}
+
+
+/* Dramatic reverse rolling when closing */
+
+.floating-actions a:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.floating-actions a:nth-child(2) {
+    transition-delay: 0.20s;
+}
+
+.floating-actions a:nth-child(3) {
+    transition-delay: 0.35s;
+}
+
+.floating-actions a:nth-child(4) {
+    transition-delay: 0.50s;
+}
+
+.floating-actions a:nth-child(5) {
+    transition-delay: 0.65s;
+}
+
+/* Icons roll back into the stack */
+
+.floating-actions a .action-icon {
+    transition-delay: 0s;
+}
+
+.floating-actions a:nth-child(1) .action-icon {
+    transition-delay: 0.05s;
+}
+
+.floating-actions a:nth-child(2) .action-icon {
+    transition-delay: 0.20s;
+}
+
+.floating-actions a:nth-child(3) .action-icon {
+    transition-delay: 0.35s;
+}
+
+.floating-actions a:nth-child(4) .action-icon {
+    transition-delay: 0.50s;
+}
+
+.floating-actions a:nth-child(5) .action-icon {
+    transition-delay: 0.65s;
+}
+
+
+/* Transparent Glass Labels */
+
+.action-content > span:first-child {
+    padding: 10px 16px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 15px rgba(112, 37, 245, 0.08);
+}
+
+
+/* Floating Action Hover Effects */
+
+.floating-actions a {
+    transition:
+        opacity 0.4s ease,
+        transform 0.35s ease;
+}
+
+.floating-menu.is-open .floating-actions a:hover .action-content {
+    transform: translateY(-6px) scale(1.12);
+}
+
+.floating-actions a .action-icon {
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.floating-actions a:hover .action-icon {
+    background: rgba(112, 37, 245, 0.25);
+    box-shadow: 0 8px 22px rgba(112, 37, 245, 0.18);
+}
+
+.action-content > span:first-child {
+    transition: background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.floating-actions a:hover .action-content > span:first-child {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 18px rgba(112, 37, 245, 0.15);
+}
+
+/* Keep hover movement independent of rolling delays */
+
+.floating-menu.is-open .floating-actions a:hover .action-content {
+    transition-delay: 0s;
+}
+
+
+/* Check In Form */
+
+.checkin-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(112, 37, 245, 0.09);
+    backdrop-filter: blur(12px);
+}
+
+.checkin-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.checkin-container label {
+    color: #4b2878;
+    font-weight: 600;
+}
+
+.checkin-container input {
+    padding: 13px 15px;
+    border: 1px solid rgba(112, 37, 245, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    outline: none;
+}
+
+.checkin-container input:focus {
+    border-color: #7025f5;
+    box-shadow: 0 0 0 3px rgba(112, 37, 245, 0.1);
+}
+
+.checkin-container button {
+    padding: 13px;
+    background: #7025f5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+/* Check In Reservation Details */
+
+.reservation-details {
+    margin-top: 25px;
+}
+
+.reservation-details h2 {
+    color: #7025f5;
+    margin-bottom: 22px;
+}
+
+.reservation-details p {
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+    color: #4b2878;
+    font-size: 14px;
+}
+
+.reservation-details strong {
+    color: #7025f5;
+}

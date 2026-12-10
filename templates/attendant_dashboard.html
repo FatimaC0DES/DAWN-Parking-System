@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendant Dashboard | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+
+    <header class="dashboard-header">
+
+    <div class="dawn-logo">
+        <span class="logo-box">D</span>
+        <span>DAWN LT.</span>
+    </div>
+
+    <a href="{{ url_for('logout') }}">Log out</a>
+
+</header>
+
+<main class="dashboard-content">
+
+    <h1>Parking Attendant Dashboard</h1>
+    <p>Welcome to Dawn Parking!</p>
+
+    <section class="dashboard-actions">
+
+        <a href="{{ url_for('attendant_checkin') }}" class="action-card">
+        <h3>Check In</h3>
+        <p>Register customer arrivals.</p>
+        </a>
+
+        <div class="action-card">
+            <h3>Check Out</h3>
+            <p>Complete customer parking sessions.</p>
+        </div>
+
+        <div class="action-card">
+            <h3>Create Reservation</h3>
+            <p>Make bookings for customers.</p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Floating Action Menu -->
+
+<div class="floating-menu">
+
+    <div class="floating-actions">
+
+    <a href="{{ url_for('attendant_checkin') }}">
+    <span class="action-content">
+        <span>Check In</span>
+        <span class="action-icon">
+            <i data-lucide="log-in"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>Check Out</span>
+        <span class="action-icon">
+            <i data-lucide="log-out"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>Create Reservation</span>
+        <span class="action-icon">
+            <i data-lucide="calendar-plus"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="#">
+    <span class="action-content">
+        <span>My Activity</span>
+        <span class="action-icon">
+            <i data-lucide="clipboard-list"></i>
+        </span>
+    </span>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+    <span class="action-content">
+        <span>Log Out</span>
+        <span class="action-icon">
+            <i data-lucide="power"></i>
+        </span>
+    </span>
+    </a>
+
+</div>
+
+    <button class="floating-home-button" type="button">
+    <i data-lucide="house"></i>
+    </button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
