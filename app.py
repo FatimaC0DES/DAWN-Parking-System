@@ -138,6 +138,15 @@ def create_app():
             'attendant_checkin.html',
             reservation=reservation
             )
+        
+    @app.route('/attendant/reservation')
+    @login_required
+    def attendant_reservation():
+
+        if current_user.role != 'attendant':
+            return 'Access denied', 403
+
+        return render_template('attendant_reservation.html')
     
     @app.route('/admin/dashboard')
     @login_required

@@ -40,10 +40,10 @@
             <p>Complete customer parking sessions.</p>
         </div>
 
-        <div class="action-card">
+        <a href="{{ url_for('attendant_reservation') }}" class="action-card">
             <h3>Create Reservation</h3>
             <p>Make bookings for customers.</p>
-        </div>
+        </a>
 
     </section>
 
@@ -74,7 +74,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_reservation') }}">
     <span class="action-content">
         <span>Create Reservation</span>
         <span class="action-icon">

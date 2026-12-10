@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Reservation | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reservation.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="reservation-page">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        <a href="{{ url_for('logout') }}">Log out</a>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h1>Create Reservation</h1>
+        <p>Register a new parking reservation for a customer.</p>
+
+        <section class="reservation-container">
+
+    <form method="POST">
+
+        <h2>Customer Details</h2>
+
+
+    
+    <div class="form-group">
+    <label for="customer_type">Customer Type</label>
+
+        <select id="customer_type" name="customer_type" required>
+            <option value="" selected disabled hidden>Select Customer Type</option>
+            <option value="registered">Registered Customer</option>
+            <option value="walk_in">Walk-in Customer</option>
+        </select>
+    </div>
+
+
+    <div id="registered-customer-fields" class="form-group">
+
+        <label for="customer_id">Select Customer</label>
+
+        <select id="customer_id" name="customer_id">
+            <option value="">Select a Customer</option>
+        </select>
+
+    </div>
+
+
+    <div id="walk-in-customer-fields">
+    
+    <div class="form-group">
+    <label for="walk_in_name">Customer Name</label>
+    <input
+        type="text"
+        id="walk_in_name"
+        name="walk_in_name"
+        placeholder="Enter customer's full name"
+    >
+    </div>
+
+    <div class="form-group">
+    <label for="walk_in_phone">Phone Number</label>
+    <input
+        type="tel"
+        id="walk_in_phone"
+        name="walk_in_phone"
+        placeholder="Enter customer's phone number"
+    >
+    </div>
+
+
+    </div>
+<div id="vehicle-details-section">
+
+    <h2>Vehicle Details</h2>
+
+    <div id="registered-vehicle-fields" class="form-group">
+
+        <label for="vehicle_id">Select Vehicle</label>
+
+        <select id="vehicle_id" name="vehicle_id">
+            <option value="">Select a Vehicle</option>
+        </select>
+
+    </div>
+
+    <div id="walk-in-vehicle-fields">
+
+        <div class="form-group">
+            <label for="vehicle_license">Vehicle Registration Number</label>
+            <input
+                type="text"
+                id="vehicle_license"
+                name="vehicle_license"
+                placeholder="Enter vehicle registration number"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="vehicle_type">Vehicle Type</label>
+            <select id="vehicle_type" name="vehicle_type">
+                <option value="">Select Vehicle Type</option>
+                <option value="Regular Cars">Regular Cars</option>
+                <option value="Motorcycles">Motorcycles</option>
+                <option value="Large Cars">Large Cars</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
+    <h2>Parking Details</h2>
+
+    <div class="form-group">
+        <label for="garage_id">Select Garage</label>
+        <select id="garage_id" name="garage_id" required>
+            <option value="">Select Garage</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="floor_id">Select Floor</label>
+        <select id="floor_id" name="floor_id" required>
+            <option value="">Select Floor</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="spot_id">Select Parking Spot</label>
+        <select id="spot_id" name="spot_id" required>
+            <option value="">Select Parking Spot</option>
+        </select>
+    </div>
+
+    <h2>Reservation Period</h2>
+
+    <div class="form-group">
+        <label for="start">Start Date and Time</label>
+        <input
+            type="datetime-local"
+            id="start"
+            name="start"
+            required
+        >
+        </div>
+
+    <div class="form-group">
+        <label for="end">End Date and Time</label>
+        <input
+            type="datetime-local"
+            id="end"
+            name="end"
+            required
+        >
+    </div>
+
+    <h2>Payment Details</h2>
+
+    <div class="form-group">
+        <label for="payment_method">Payment Method</label>
+        <select id="payment_method" name="payment_method" required>
+            <option value="">Select Payment Method</option>
+            <option value="Online">Online Payment</option>
+            <option value="At Parking Lot">At Parking Lot</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="payment_type">Payment Type</label>
+        <select id="payment_type" name="payment_type">
+            <option value="">Select Payment Type</option>
+            <option value="Online">Online</option>
+            <option value="Cash">Cash</option>
+            <option value="POS">POS</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+    </div>
+
+    <div class="reservation-form-actions">
+        <button type="button" id="proceed-reservation">
+            Proceed
+        </button>
+    </div>
+
+
+    </form>
+
+</section>
+
+    </main>
+
+    <!-- Floating Action Menu -->
+
+<div class="floating-menu">
+
+    <div class="floating-actions">
+
+        <a href="{{ url_for('attendant_checkin') }}">
+            <span class="action-content">
+                <span>Check In</span>
+                <span class="action-icon">
+                    <i data-lucide="log-in"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>Check Out</span>
+                <span class="action-icon">
+                    <i data-lucide="log-out"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('attendant_reservation') }}">
+            <span class="action-content">
+                <span>Create Reservation</span>
+                <span class="action-icon">
+                    <i data-lucide="calendar-plus"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>My Activity</span>
+                <span class="action-icon">
+                    <i data-lucide="clipboard-list"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <span class="action-content">
+                <span>Log Out</span>
+                <span class="action-icon">
+                    <i data-lucide="power"></i>
+                </span>
+            </span>
+        </a>
+
+    </div>
+
+    <button class="floating-home-button" type="button">
+        <i data-lucide="house"></i>
+    </button>
+
+</div>
+
+<script>
+const customerType = document.getElementById('customer_type');
+
+const registeredCustomerFields = document.getElementById('registered-customer-fields');
+const walkInCustomerFields = document.getElementById('walk-in-customer-fields');
+
+const registeredVehicleFields = document.getElementById('registered-vehicle-fields');
+const walkInVehicleFields = document.getElementById('walk-in-vehicle-fields');
+
+
+const vehicleDetailsSection = document.getElementById('vehicle-details-section');
+
+
+registeredCustomerFields.style.display = 'none';
+walkInCustomerFields.style.display = 'none';
+
+registeredVehicleFields.style.display = 'none';
+walkInVehicleFields.style.display = 'none';
+
+vehicleDetailsSection.style.display = 'none';
+
+customerType.addEventListener('change', function () {
+
+    if (customerType.value === 'registered') {
+
+        vehicleDetailsSection.style.display = 'contents';
+
+        registeredCustomerFields.style.display = 'flex';
+        walkInCustomerFields.style.display = 'none';
+
+        registeredVehicleFields.style.display = 'flex';
+        walkInVehicleFields.style.display = 'none';
+
+    } else if (customerType.value === 'walk_in') {
+
+        vehicleDetailsSection.style.display = 'contents';
+
+        registeredCustomerFields.style.display = 'none';
+        walkInCustomerFields.style.display = 'contents';
+
+        registeredVehicleFields.style.display = 'none';
+        walkInVehicleFields.style.display = 'contents';
+
+    }
+
+});
+</script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
