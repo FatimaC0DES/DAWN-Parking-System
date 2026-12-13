@@ -4,15 +4,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Dawn Parking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
-<body>
+
+
+<body class="admin-dashboard">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        <a href="{{ url_for('logout') }}">Log out</a>
+    </header>
+
+<main class="dashboard-content">
 
     <h1>Admin Dashboard</h1>
     <p>Welcome to Dawn Parking Administration!</p>
-    
-    <a href="{{ url_for('create_attendant') }}">Create Attendant Account</a>
 
-    <a href="{{ url_for('logout') }}">Log out</a>
+    <section class="dashboard-actions">
+
+        <a href="{{ url_for('admin_garages') }}" class="action-card">
+            <h3>Garage Management</h3>
+            <p>Create and manage parking garages.</p>
+        </a>
+
+        <a href="#" class="action-card">
+            <h3>Parking Spot Management</h3>
+            <p>Manage parking spaces and their availability.</p>
+        </a>
+
+        <a href="#" class="action-card">
+            <h3>Parking Rate Management</h3>
+            <p>Set and manage parking rates.</p>
+        </a>
+
+        <a href="{{ url_for('create_attendant') }}" class="action-card">
+            <h3>Attendant Management</h3>
+            <p>Create attendant accounts.</p>
+        </a>
+
+
+    </section>
+
+</main>
+
+    
+<!-- Floating Action Menu -->
+
+<div class="floating-menu">
+
+    <div class="floating-actions">
+
+        <a href="{{ url_for('admin_garages') }}">
+            <span class="action-content">
+                <span>Garage Management</span>
+                <span class="action-icon">
+                    <i data-lucide="building-2"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>Floor Management</span>
+                <span class="action-icon">
+                    <i data-lucide="layers"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>Parking Spot Management</span>
+                <span class="action-icon">
+                    <i data-lucide="car-front"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>Parking Rate Management</span>
+                <span class="action-icon">
+                    <i data-lucide="wallet"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('create_attendant') }}">
+            <span class="action-content">
+                <span>Attendant Management</span>
+                <span class="action-icon">
+                    <i data-lucide="users"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="#">
+            <span class="action-content">
+                <span>Payments and Revenue</span>
+                <span class="action-icon">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <span class="action-content">
+                <span>Log Out</span>
+                <span class="action-icon">
+                    <i data-lucide="power"></i>
+                </span>
+            </span>
+        </a>
+
+    </div>
+
+    <button class="floating-home-button" type="button">
+        <i data-lucide="house"></i>
+    </button>
+
+</div>
+ 
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
 
 </body>
 </html>

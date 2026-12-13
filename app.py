@@ -17,7 +17,10 @@ def create_app():
     
     login_manager.login_view = 'login'
     
-    from models import User, Attendant, Reservation, ParkingActivity
+    from models import (
+    User, Attendant, Reservation, ParkingActivity,
+    Garage, GarageFloor, ParkingSpot, Payment, Refund
+    )
     
     #flask display login page
     
@@ -156,6 +159,241 @@ def create_app():
             return 'Access denied', 403
         
         return render_template('admin_dashboard.html')
+    
+    @app.route('/admin/garages', methods=['GET', 'POST'])
+    @login_required
+    def admin_garages():
+        
+        if current_user.role != 'admin':
+            return 'Access denied', 403
+        
+        if request.method == 'POST':
+            garage_name = request.form.get('garage_name', '').strip()
+            
+            if not garage_name:
+                flash('Please enter a garage name.')
+                return redirect(url_for('admin_garages'))
+            
+            floor_count = request.form.get('garage_level', '').strip()
+            
+            if not floor_count.isdigit() or int(floor_count) < 1:
+                flash('Please enter a valid number of floors.')
+                return redirect(url_for('admin_garages'))
+
+            floor_names = request.form.getlist('floor_names[]')
+            floor_spots = request.form.getlist('floor_spots[]')
+            
+            if len(floor_names) != int(floor_count) or len(floor_spots) != int(floor_count):
+                flash('Please provide details for every floor.')
+                return redirect(url_for('admin_garages'))
+            
+            if any(not name.strip() for name in floor_names):
+                flash('Please enter a name for every floor.')
+                return redirect(url_for('admin_garages'))
+            
+            if any(not spots.isdigit() or int(spots) < 1 for spots in floor_spots):
+                flash('Please enter a valid number of parking spots for every floor.')
+                return redirect(url_for('admin_garages'))
+            
+            total_spots = sum(int(spots) for spots in floor_spots)
+            
+            new_garage = Garage(
+                garage_name=garage_name,
+                garage_level=int(floor_count),
+                number_of_parking_spots=total_spots
+            )
+            
+            db.session.add(new_garage)
+            db.session.flush()
+            
+            for index in range(int(floor_count)):
+                new_floor = GarageFloor(
+                    garage_id=new_garage.id,
+                    floor_number=index + 1,
+                    floor_name=floor_names[index].strip()
+                )
+
+                db.session.add(new_floor)
+                db.session.flush()
+                
+                for spot_number in range(1, int(floor_spots[index]) + 1):
+                    new_spot = ParkingSpot(
+                        floor_id=new_floor.floor_id,
+                        spot_number=f'{spot_number:03d}',
+                        vehicle_type='Regular Cars',
+                        status='Available'
+                    )
+
+                    db.session.add(new_spot)
+                    
+            db.session.commit()
+
+            flash('Garage created successfully!')
+            return redirect(url_for('admin_garages'))
+            
+        
+        garages = Garage.query.all()
+        
+        return render_template('admin_garages.html', garages=garages)
+    
+    
+    @app.route('/admin/garages/<int:garage_id>/edit', methods=['POST'])
+    @login_required
+    def edit_garage(garage_id):
+
+        if current_user.role != 'admin':
+            return 'Access denied', 403
+
+        garage = db.session.get(Garage, garage_id)
+
+        if not garage:
+            flash('Garage not found.')
+            return redirect(url_for('admin_garages'))
+        
+        garage_name = request.form.get('garage_name', '').strip()
+
+        if not garage_name:
+            flash('Please enter a garage name.')
+            return redirect(url_for('admin_garages'))
+        
+        floor_ids = request.form.getlist('floor_ids[]')
+        floor_names = request.form.getlist('floor_names[]')
+        floor_spots = request.form.getlist('floor_spots[]')
+        
+        if (
+            len(floor_ids) != len(garage.floors)
+            or len(floor_names) != len(garage.floors)
+            or len(floor_spots) != len(garage.floors)
+        ):
+            flash('Please provide details for every floor.')
+            return redirect(url_for('admin_garages'))
+        
+        if any(not name.strip() for name in floor_names):
+            flash('Please enter a name for every floor.')
+            return redirect(url_for('admin_garages'))
+        
+        if any(not spots.isdigit() or int(spots) < 1 for spots in floor_spots):
+            flash('Please enter a valid number of parking spots for every floor.')
+            return redirect(url_for('admin_garages'))
+        
+        garage_floor_ids = {str(floor.floor_id) for floor in garage.floors}
+
+        if set(floor_ids) != garage_floor_ids:
+            flash('Invalid floor details submitted.')
+            return redirect(url_for('admin_garages'))
+        
+        total_spots = sum(int(spots) for spots in floor_spots)
+        
+        garage.garage_name = garage_name
+        garage.number_of_parking_spots = total_spots
+        
+        for index, floor in enumerate(garage.floors):
+            floor.floor_name = floor_names[index].strip()
+            
+        for index, floor in enumerate(garage.floors):
+            target_spots = int(floor_spots[index])
+            current_spots = len(floor.parking_spots)
+
+            if target_spots < current_spots:
+
+                spots_to_remove = current_spots - target_spots
+
+                removable_spots = [
+                    spot for spot in sorted(
+                        floor.parking_spots,
+                        key=lambda spot: int(spot.spot_number),
+                        reverse=True
+                    )
+                    if spot.status == 'Available' and not spot.reservations
+                ]
+
+                if len(removable_spots) < spots_to_remove:
+                    db.session.rollback()
+                    flash('Cannot reduce capacity because some parking spots are in use or linked to reservations.')
+                    return redirect(url_for('admin_garages'))
+
+                for spot in removable_spots[:spots_to_remove]:
+                    db.session.delete(spot)
+        
+        db.session.flush()
+
+        for index, floor in enumerate(garage.floors):
+
+            target_spots = int(floor_spots[index])
+
+            current_spots = ParkingSpot.query.filter_by(
+                floor_id=floor.floor_id
+            ).count()
+
+            if target_spots > current_spots:
+
+                existing_numbers = [
+                    int(spot.spot_number)
+                    for spot in ParkingSpot.query.filter_by(
+                        floor_id=floor.floor_id
+                    ).all()
+                ]
+
+                next_number = max(existing_numbers, default=0) + 1
+
+                for spot_number in range(next_number, next_number + (target_spots - current_spots)):
+
+                    new_spot = ParkingSpot(
+                        floor_id=floor.floor_id,
+                        spot_number=f'{spot_number:03d}',
+                        vehicle_type='Regular Cars',
+                        status='Available'
+                    )
+
+                    db.session.add(new_spot)
+                    
+        db.session.commit()
+
+        flash('Garage updated successfully!')
+        return redirect(url_for('admin_garages'))    
+                            
+   
+    @app.route('/admin/garages/<int:garage_id>/delete', methods=['POST'])
+    @login_required
+    def delete_garage(garage_id):
+
+        if current_user.role != 'admin':
+            return 'Access denied', 403
+
+        garage = db.session.get(Garage, garage_id)
+
+        if not garage:
+            flash('Garage not found.')
+            return redirect(url_for('admin_garages'))
+
+        for floor in garage.floors:
+            for spot in floor.parking_spots:
+
+                for reservation in spot.reservations:
+
+                    for payment in reservation.payments:
+
+                        for refund in payment.refunds:
+                            db.session.delete(refund)
+
+                        db.session.delete(payment)
+
+                    if reservation.parking_activity:
+                        db.session.delete(reservation.parking_activity)
+
+                    db.session.delete(reservation)
+
+                db.session.delete(spot)
+
+            db.session.delete(floor)
+
+        db.session.delete(garage)
+        db.session.commit()
+
+        flash('Garage deleted successfully!')
+        return redirect(url_for('admin_garages'))             
+                            
+                    
     
     @app.route('/admin/attendants/create', methods=['GET', 'POST'])
     @login_required

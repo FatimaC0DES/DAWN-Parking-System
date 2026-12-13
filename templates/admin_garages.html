@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Garage Management | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body class="admin-dashboard">
+    <header class="dashboard-header">
+
+    <div class="dawn-logo">
+        <span class="logo-box">D</span>
+        <span>DAWN LT.</span>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</header>
+
+
+
+<main class="garage-content">
+
+    <section class="garage-glass-panel">
+
+        <nav class="garage-tabs">
+            <button type="button" class="garage-tab active" id="create-tab">
+                Create
+            </button>
+
+            <button type="button" class="garage-tab" id="garages-tab">
+                Garages
+            </button>
+        </nav>
+
+
+        <div class="garage-section active" id="create-section">
+            <form id="garage-form" method="POST" action="{{ url_for('admin_garages') }}">
+                <h2>Create Garage</h2>
+                <p>Add a new garage to the parking system.</p>
+
+                <div class="garage-form-group">
+                    <label for="garage_name">Garage Name</label>
+                    <input
+                        type="text"
+                        id="garage_name"
+                        name="garage_name"
+                        placeholder="Enter garage name"
+                        required
+                        >
+                </div>
+
+                <div class="garage-form-group">
+                    <label for="garage_level">Number of Floors</label>
+                    <input
+                        type="number"
+                        id="garage_level"
+                        name="garage_level"
+                        placeholder="Enter number of floors"
+                        min="1"
+                        required
+                        >
+                </div>
+
+                <h3 class="garage-subheading">Floor Details</h3>
+
+                    <p class="garage-description">
+                        Enter the name and parking capacity for each floor.
+                    </p>
+
+                <div id="floor-details-container">
+
+                </div>
+
+                <div class="garage-total-spots">
+                    <span>Total Parking Spots:</span>
+                    <strong id="total-spots">0</strong>
+                </div>
+
+                <button type="submit" class="garage-submit-button">
+                    Create Garage
+                </button>
+
+            </form>
+
+
+        </div>
+
+        <div class="garage-section" id="garages-section">
+
+            <h2>Garages</h2>
+            <p>View and manage all registered garages.</p>
+
+            <div id="garages-list">
+
+                    {% if garages %}
+                        {% for garage in garages %}
+
+                            <div class="garage-card">
+                                <div class="garage-card-header">
+
+                                    <div class="garage-card-info">
+                                        <h3>{{ garage.garage_name }}</h3>
+                                        <div class="garage-card-stats">
+
+                                            <div class="garage-stat">
+                                                <span>Floors</span>
+                                                    <strong>{{ garage.garage_level }}</strong>
+                                                </div>
+
+                                                <div class="garage-stat">
+                                                    <span>Parking Spots</span>
+                                                    <strong>{{ garage.number_of_parking_spots }}</strong>
+                                                </div>
+                                            </div>
+                                        
+                                    </div>
+
+                                    <div class="garage-card-actions">
+
+                                        <button type="button" class="garage-menu-button">
+                                            <i data-lucide="more-vertical"></i>
+                                        </button>
+
+                                        <div class="garage-dropdown">
+
+                                            
+
+                                            <button type="button" class="garage-edit-button">
+                                                <i data-lucide="pencil"></i>
+                                                Edit
+                                            </button>
+
+                                            <form method="POST"
+                                                action="{{ url_for('delete_garage', garage_id=garage.id) }}"
+                                                onsubmit="return confirm('Are you sure you want to delete this garage?');">
+
+                                                <button type="submit" class="garage-delete-button">
+                                                    <i data-lucide="trash-2"></i>
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="garage-floor-details">
+
+                                    <form method="POST"
+                                        action="{{ url_for('edit_garage', garage_id=garage.id) }}"
+                                        class="garage-edit-form">
+
+                                        <div class="garage-form-group">
+                                            <label>Garage Name</label>
+                                            <input
+                                                type="text"
+                                                name="garage_name"
+                                                value="{{ garage.garage_name }}"
+                                                required
+                                            >
+                                        </div>
+
+                                        {% for floor in garage.floors %}
+
+                                            <div class="garage-edit-floor">
+
+                                                <input
+                                                    type="hidden"
+                                                    name="floor_ids[]"
+                                                    value="{{ floor.floor_id }}"
+                                                >
+
+                                                <div class="garage-form-group">
+                                                    <label>Floor Name</label>
+                                                    <input
+                                                        type="text"
+                                                        name="floor_names[]"
+                                                        value="{{ floor.floor_name }}"
+                                                        required
+                                                    >
+                                                </div>
+
+                                                <div class="garage-form-group">
+                                                    <label>Parking Spots</label>
+                                                    <input
+                                                        type="number"
+                                                        name="floor_spots[]"
+                                                        value="{{ floor.parking_spots|length }}"
+                                                        min="1"
+                                                        required
+                                                    >
+                                                </div>
+
+                                            </div>
+
+                                        {% endfor %}
+
+                                        <button type="submit" class="garage-submit-button">
+                                            Save Changes
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+
+                            </div>
+
+                        {% endfor %}
+                    {% else %}
+                        <div class="garage-empty-state">
+                            <h3>No Garages Yet</h3>
+                            <p>Garages you create will appear here.</p>
+                        </div>
+                    {% endif %}
+
+            </div>
+
+        </div>
+
+ 
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/garage.js') }}"></script>
+
+</body>
+</html>

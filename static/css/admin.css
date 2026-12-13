@@ -1,0 +1,426 @@
+/* DAWN Admin Dashboard */
+
+.admin-dashboard {
+    min-height: 100vh;
+}
+
+
+/* Garage Management */
+
+.garage-content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.garage-glass-panel {
+    padding: 35px 40px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(112, 37, 245, 0.08);
+}
+
+/* Garage Navigation */
+
+.garage-tabs {
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid rgba(112, 37, 245, 0.15);
+    margin-bottom: 30px;
+}
+
+.garage-tab {
+    background: none;
+    border: none;
+    padding: 12px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #777080;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s ease;
+}
+
+.garage-tab:hover {
+    color: #7025f5;
+}
+
+.garage-tab.active {
+    color: #7025f5;
+    border-bottom-color: #7025f5;
+}
+
+
+/* Garage Form */
+
+.garage-section h2 {
+    font-size: 24px;
+    color: #292331;
+    margin-bottom: 8px;
+}
+
+.garage-section > form > p {
+    color: #777080;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.garage-subheading {
+    font-size: 17px;
+    color: #292331;
+    margin-top: 30px;
+    margin-bottom: 8px;
+}
+
+.garage-description {
+    color: #777080;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.garage-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.garage-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #51485b;
+}
+
+
+/* Garage Form Inputs */
+
+.garage-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 1px solid rgba(112, 37, 245, 0.25);
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 8px 8px 0 0;
+    outline: none;
+    color: #292331;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.garage-form-group input:focus {
+    border-bottom: 2px solid #7025f5;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.garage-form-group input::placeholder {
+    color: #a49baa;
+}
+
+/* Generated Floor Cards */
+
+.garage-floor-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(112, 37, 245, 0.12);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.garage-floor-card h4 {
+    color: #7025f5;
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+
+/* Total Parking Spots */
+
+.garage-total-spots {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding: 18px 22px;
+    background: rgba(112, 37, 245, 0.07);
+    border: 1px solid rgba(112, 37, 245, 0.12);
+    border-radius: 14px;
+    color: #51485b;
+    font-size: 14px;
+}
+
+.garage-total-spots strong {
+    color: #7025f5;
+    font-size: 22px;
+}
+
+
+/* Create Garage Button */
+
+.garage-submit-button {
+    display: block;
+    margin: 30px auto 5px;
+    padding: 13px 45px;
+    background: #7025f5;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.garage-submit-button:hover {
+    background: #5b19d6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(112, 37, 245, 0.2);
+}
+
+
+/* Garage Tab Sections */
+
+.garage-section {
+    display: none;
+}
+
+.garage-section.active {
+    display: block;
+}
+
+
+/* Garage List Cards */
+
+.garage-card {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(112, 37, 245, 0.12);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.garage-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.garage-card-info h3 {
+    color: #292331;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.garage-card-info p {
+    color: #777080;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+
+/* Garage Card Actions */
+
+.garage-card-actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.garage-card-actions > button {
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.garage-view-button {
+    background: rgba(112, 37, 245, 0.1);
+    color: #7025f5;
+}
+
+.garage-edit-button {
+    background: rgba(60, 160, 120, 0.12);
+    color: #27845f;
+}
+
+.garage-delete-button {
+    background: rgba(220, 70, 90, 0.1);
+    color: #d4465a;
+}
+
+.garage-card-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+/* Garage Edit Form */
+
+.garage-edit-form {
+    padding: 10px 5px;
+}
+
+.garage-edit-floor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(112, 37, 245, 0.12);
+    border-radius: 14px;
+}
+
+.garage-edit-form .garage-submit-button {
+    margin: 15px 0 5px auto;
+    padding: 10px 28px;
+    font-size: 13px;
+}
+
+
+
+/* Expanded Garage Floor Details */
+
+.garage-floor-details {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(112, 37, 245, 0.12);
+    display: none;
+}
+
+.garage-floor-details.show {
+    display: block;
+}
+
+
+.garage-floor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    color: #51485b;
+    font-size: 13px;
+}
+
+
+/* Empty Garage List */
+
+.garage-empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: #777080;
+}
+
+.garage-empty-state i {
+    color: #a58bd2;
+    margin-bottom: 15px;
+}
+
+.garage-empty-state h3 {
+    color: #51485b;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.garage-empty-state p {
+    font-size: 13px;
+}
+
+/* Garage Dropdown Menu */
+
+.garage-card-actions {
+    position: relative;
+}
+
+.garage-menu-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    color: #7025f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.garage-menu-button:hover {
+    background: rgba(112, 37, 245, 0.12);
+}
+
+.garage-dropdown {
+    display: none;
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 145px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(60, 30, 100, 0.12);
+    z-index: 10;
+}
+
+.garage-dropdown.show {
+    display: block;
+}
+
+.garage-dropdown button {
+    width: 100%;
+    padding: 9px 10px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #292331;
+    font-size: 13px;
+    text-align: left;
+}
+
+.garage-dropdown button:hover {
+    background: rgba(112, 37, 245, 0.09);
+}
+
+.garage-dropdown .garage-delete-button {
+    color: #dc3545;
+}
+
+
+/* Garage Card Statistics */
+
+.garage-card-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 15px;
+}
+
+.garage-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.garage-stat span {
+    color: #777080;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.garage-stat strong {
+    color: #7025f5;
+    font-size: 21px;
+    font-weight: 700;
+}
