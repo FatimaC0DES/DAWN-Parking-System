@@ -35,9 +35,14 @@
             <p>Create and manage parking garages.</p>
         </a>
 
-        <a href="#" class="action-card">
+        <a href="{{ url_for('admin_parking_spots') }}" class="action-card">
             <h3>Parking Spot Management</h3>
             <p>Manage parking spaces and their availability.</p>
+        </a>
+
+        <a href="{{ url_for('create_attendant') }}" class="action-card">
+            <h3>Users Management</h3>
+            <p>Create and Manage Users.</p>
         </a>
 
         <a href="#" class="action-card">
@@ -45,10 +50,7 @@
             <p>Set and manage parking rates.</p>
         </a>
 
-        <a href="{{ url_for('create_attendant') }}" class="action-card">
-            <h3>Attendant Management</h3>
-            <p>Create attendant accounts.</p>
-        </a>
+        
 
 
     </section>
@@ -71,16 +73,7 @@
             </span>
         </a>
 
-        <a href="#">
-            <span class="action-content">
-                <span>Floor Management</span>
-                <span class="action-icon">
-                    <i data-lucide="layers"></i>
-                </span>
-            </span>
-        </a>
-
-        <a href="#">
+        <a href="{{ url_for('admin_parking_spots') }}">
             <span class="action-content">
                 <span>Parking Spot Management</span>
                 <span class="action-icon">
@@ -100,7 +93,7 @@
 
         <a href="{{ url_for('create_attendant') }}">
             <span class="action-content">
-                <span>Attendant Management</span>
+                <span>Users Management</span>
                 <span class="action-icon">
                     <i data-lucide="users"></i>
                 </span>

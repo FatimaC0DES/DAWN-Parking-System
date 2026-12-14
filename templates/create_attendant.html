@@ -3,66 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Attendant | Dawn Parking</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <title>User Management | DAWN Parking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 </head>
 
 <body>
 
-    <main class="register-container">
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-icon">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-dashboard">
+            Back to Dashboard
+        </a>
+    </header>
+
+<main class="garage-content">
+            <section class="garage-glass-panel">
         
-        {% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <p class="flash-message">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
+                        {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <p class="flash-message">{{ message }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
 
-        <h1>Create Attendant</h1>
-        <p class="subtitle">Add a new parking attendant.</p>
+                        <nav class="garage-tabs">
+                            <button type="button" class="garage-tab active" id="add-user-tab">
+                                Add User
+                            </button>
 
-        <form method="POST" action="{{ url_for('create_attendant') }}">
+                            <button type="button" class="garage-tab" id="display-users-tab">
+                                Display Users
+                            </button>
+                        </nav>
 
-            <div class="form-group">
-                <label for="first_name">First name</label>
-                <input type="text" id="first_name" name="first_name" required>
-            </div>
+                        <section class="garage-section active" id="add-user-section">
 
-            <div class="form-group">
-                <label for="last_name">Last name</label>
-                <input type="text" id="last_name" name="last_name" required>
-            </div>
+                            <h2>Add User</h2>
+                            <p>Create a new DAWN Parking account.</p>
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
+                            <form method="POST" action="{{ url_for('create_attendant') }}">
 
-            <div class="form-group">
-                <label for="phone_number">Phone number</label>
-                <input type="tel" id="phone_number" name="phone_number">
-            </div>
+                                <div class="garage-form-group">
+                                    <label for="first_name">First name</label>
+                                    <input type="text" id="first_name" name="first_name" required>
+                                </div>
 
-            <div class="form-group">
-                <label for="password">PASSWORD</label>
-                <input type="password" id="password" name="password" required>
-            </div>
+                                <div class="garage-form-group">
+                                    <label for="last_name">Last name</label>
+                                    <input type="text" id="last_name" name="last_name" required>
+                                </div>
 
-            <div class="form-group">
-                <label for="confirm_password">CONFIRM PASSWORD</label>
-                <input type="password" id="confirm_password" name="confirm_password" required>
-            </div>
+                                <div class="garage-form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
 
-            <button type="submit">create attendant account</button>
+                                <div class="garage-form-group">
+                                    <label for="phone_number">Phone number</label>
+                                    <input type="tel" id="phone_number" name="phone_number">
+                                </div>
 
-        </form>
+                                <div class="garage-form-group">
+                                    <label for="role">Account Role</label>
+                                    <select id="role" name="role" required>
+                                        <option value="admin">Admin</option>
+                                        <option value="attendant" selected>Attendant</option>
+                                        <option value="customer">User</option>
+                                    </select>
+                                </div>
 
-        <p class="login-link">
-            <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
-        </p>
+                                <div class="garage-form-group">
+                                    <label for="password">PASSWORD</label>
+                                    <input type="password" id="password" name="password" required>
+                                </div>
 
-    </main>
+                                <div class="garage-form-group">
+                                    <label for="confirm_password">CONFIRM PASSWORD</label>
+                                    <input type="password" id="confirm_password" name="confirm_password" required>
+                                </div>
+
+                                <button type="submit" class="garage-submit-button">
+                                    Create Account
+                                </button>
+
+                            </form>
+                        </section>
+
+                        <section class="garage-section" id="display-users-section">
+
+                            <h2>Display Users</h2>
+                            <p>View and manage all DAWN Parking accounts.</p>
+
+                            <nav class="garage-tabs user-category-tabs">
+
+                                <button type="button" class="garage-tab active" id="admins-tab">
+                                    Admins
+                                </button>
+
+                                <button type="button" class="garage-tab" id="attendants-tab">
+                                    Attendants
+                                </button>
+
+                                <button type="button" class="garage-tab" id="users-tab">
+                                    Users
+                                </button>
+
+                            </nav>
+
+                            <section class="user-category-section active" id="admins-section">
+
+                                <div class="user-table-container">
+
+                                    <h3>Administrators</h3>
+
+                                    <table class="user-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Phone Number</th>
+                                                <th>Role</th>
+                                                <th>Account Status</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for user in admins %}
+                                                <tr class="user-row"
+                                                    data-user-id="{{ user.id }}"
+                                                    data-user-role="{{ user.role }}"
+                                                    data-user-active="{{ 'true' if user.is_active else 'false' }}"
+                                                    data-first-name="{{ user.first_name }}"
+                                                    data-last-name="{{ user.last_name }}"
+                                                    data-email="{{ user.email }}"
+                                                    data-phone="{{ user.phone_number or '' }}">
+                                                <td>{{ user.first_name }} {{ user.last_name }}</td>
+                                                <td>{{ user.email }}</td>
+                                                <td>{{ user.phone_number or 'Not provided' }}</td>
+                                                <td>Admin</td>
+                                                <td>{{ 'Active' if user.is_active else 'Deactivated' }}</td>
+                                            </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="5">No administrators found.</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+
+                                        
+                                    </table>
+
+                                </div>
+
+                            </section>
+
+
+                            <section class="user-category-section" id="attendants-section">
+
+                                <div class="user-table-container">
+
+                                    <h3>Parking Attendants</h3>
+
+                                    <table class="user-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Phone Number</th>
+                                                <th>Role</th>
+                                                <th>Account Status</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for user in attendants %}
+                                                <tr class="user-row"
+                                                        data-user-id="{{ user.id }}"
+                                                        data-user-role="{{ user.role }}"
+                                                        data-user-active="{{ 'true' if user.is_active else 'false' }}"
+                                                        data-first-name="{{ user.first_name }}"
+                                                        data-last-name="{{ user.last_name }}"
+                                                        data-email="{{ user.email }}"
+                                                        data-phone="{{ user.phone_number or '' }}">
+                                                    <td>{{ user.first_name }} {{ user.last_name }}</td>
+                                                    <td>{{ user.email }}</td>
+                                                    <td>{{ user.phone_number or 'Not provided' }}</td>
+                                                    <td>Attendant</td>
+                                                    <td>{{ 'Active' if user.is_active else 'Deactivated' }}</td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="5">No attendants found.</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </section>
+
+                            <section class="user-category-section" id="users-section">
+
+                                <div class="user-table-container">
+
+                                    <h3>Registered Users</h3>
+
+                                    <table class="user-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Phone Number</th>
+                                                <th>Role</th>
+                                                <th>Account Status</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for user in customers %}
+                                                
+                                                <tr class="user-row"
+                                                        data-user-id="{{ user.id }}"
+                                                        data-user-role="{{ user.role }}"
+                                                        data-user-active="{{ 'true' if user.is_active else 'false' }}"
+                                                        data-first-name="{{ user.first_name }}"
+                                                        data-last-name="{{ user.last_name }}"
+                                                        data-email="{{ user.email }}"
+                                                        data-phone="{{ user.phone_number or '' }}">
+                                                    <td>{{ user.first_name }} {{ user.last_name }}</td>
+                                                    <td>{{ user.email }}</td>
+                                                    <td>{{ user.phone_number or 'Not provided' }}</td>
+                                                    <td>User</td>
+                                                    <td>{{ 'Active' if user.is_active else 'Deactivated' }}</td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="5">No registered users found.</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </section>
+
+
+                        </section>
+
+
+
+        </section>
+</main>
+
+
+<script src="{{ url_for('static', filename='js/user_management.js') }}"></script>
 
 </body>
 </html>

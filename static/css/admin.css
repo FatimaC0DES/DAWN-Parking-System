@@ -424,3 +424,358 @@
     font-size: 21px;
     font-weight: 700;
 }
+
+
+
+
+
+/* =================================
+   PARKING SPOT MANAGEMENT
+================================= */
+
+.parking-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.32);
+    border: 1px solid rgba(112, 37, 245, 0.10);
+    border-radius: 18px;
+}
+
+.parking-selection .garage-form-group {
+    margin-bottom: 0;
+}
+
+.parking-selection select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(112, 37, 245, 0.16);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #51485b;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.parking-selection select:focus {
+    border-color: #7025f5;
+    box-shadow: 0 0 0 3px rgba(112, 37, 245, 0.09);
+}
+
+.parking-selection select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Parking Table Container */
+
+.parking-table-container {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(112, 37, 245, 0.12);
+    border-radius: 18px;
+}
+
+.parking-table-container h3 {
+    color: #292331;
+    font-size: 18px;
+    margin: 0 0 22px;
+}
+
+
+/* Parking Spots Table */
+
+.parking-spots-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.parking-spots-table th {
+    padding: 15px 18px;
+    background: rgba(112, 37, 245, 0.09);
+    color: #51406e;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.parking-spots-table td {
+    padding: 16px 18px;
+    color: #51485b;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(112, 37, 245, 0.08);
+}
+
+.parking-spots-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.parking-spots-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.parking-spots-table tbody tr:hover {
+    background: rgba(112, 37, 245, 0.055);
+}
+
+.parking-spots-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Save Changes Area */
+
+.parking-table-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(112, 37, 245, 0.10);
+}
+
+.parking-table-actions .garage-submit-button {
+    margin: 0;
+    padding: 11px 28px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 650px) {
+
+    .parking-selection {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .parking-table-container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .parking-spots-table {
+        min-width: 450px;
+    }
+
+}
+
+/* Parking Spot Table Dropdowns */
+
+.parking-spots-table select {
+    width: 100%;
+    min-width: 150px;
+    padding: 10px 13px;
+    border: 1px solid rgba(112, 37, 245, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #51485b;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.parking-spots-table select:focus {
+    border-color: #7025f5;
+    box-shadow: 0 0 0 3px rgba(112, 37, 245, 0.09);
+}
+
+
+
+/* User Management Tables */
+
+.user-category-section {
+    display: none;
+}
+
+.user-category-section.active {
+    display: block;
+}
+
+.user-table-container {
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    overflow-x: auto;
+}
+
+.user-table-container h3 {
+    margin-bottom: 20px;
+    color: #292331;
+    font-size: 18px;
+}
+
+.user-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.user-management-table th,
+.user-management-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(112, 37, 245, 0.1);
+    font-size: 13px;
+    color: #51485b;
+}
+
+.user-management-table th {
+    color: #7025f5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-management-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* User Management Form Dropdown */
+
+.garage-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(112, 37, 245, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #51485b;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.garage-form-group select:focus {
+    border-color: #7025f5;
+    box-shadow: 0 0 0 3px rgba(112, 37, 245, 0.09);
+}
+
+
+/* User Management - Clickable Rows */
+
+.user-management-table tbody tr.user-row {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.user-management-table tbody tr.user-row:hover {
+    background: rgba(112, 37, 245, 0.08);
+}
+
+
+
+/* User Management - Action Dropdown */
+
+.user-action-menu {
+    min-width: 150px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(50, 30, 80, 0.15);
+    z-index: 1000;
+}
+
+.user-action-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #51485b;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.user-action-menu button:hover {
+    background: rgba(112, 37, 245, 0.09);
+    color: #7025f5;
+}
+
+
+
+/* User Management - Inline Editing */
+
+/* Editable table inputs */
+.user-management-table td input {
+    width: 100%;
+    min-width: 100px;
+    padding: 10px 12px;
+    border: 1px solid rgba(112, 37, 245, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #292331;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.user-management-table td input:focus {
+    border-color: #7025f5;
+    box-shadow: 0 0 0 3px rgba(112, 37, 245, 0.09);
+}
+
+/* First and last name inputs */
+.edit-first-name,
+.edit-last-name {
+    margin-bottom: 5px;
+}
+
+/* Save and Cancel container */
+.user-edit-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Save Changes button */
+.save-user-edit {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #7025f5;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.save-user-edit:hover {
+    background: #5d1bd4;
+    transform: translateY(-2px);
+}
+
+/* Cancel button */
+.cancel-user-edit {
+    padding: 11px 22px;
+    border: 1px solid rgba(112, 37, 245, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #7025f5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cancel-user-edit:hover {
+    background: rgba(112, 37, 245, 0.08);
+}
+

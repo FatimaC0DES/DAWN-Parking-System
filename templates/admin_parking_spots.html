@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Spot Management | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-dashboard">
+
+    <header class="dashboard-header">
+
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+    </header>
+
+    <main class="garage-content">
+
+        <section class="garage-glass-panel">
+
+            <nav class="garage-tabs">
+                <button type="button" class="garage-tab active">
+                    Parking Spots
+                </button>
+            </nav>
+
+            <div class="garage-section active">
+
+                <h2>Parking Spot Management</h2>
+                <p>View and manage parking spots across your garages.</p>
+
+                <div class="parking-selection">
+
+                    <div class="garage-form-group">
+                        <label for="garage-select">Select Garage</label>
+
+                        <select id="garage-select">
+                            <option value="">Choose a garage</option>
+
+                            {% for garage in garages %}
+                                <option value="{{ garage.id }}">
+                                    {{ garage.garage_name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="garage-form-group">
+                        <label for="floor-select">Select Floor</label>
+
+                        <select id="floor-select" disabled>
+                            <option value="">Choose a floor</option>
+                                {% for garage in garages %}
+                                    {% for floor in garage.floors %}
+                                        <option value="{{ floor.floor_id }}" data-garage-id="{{ garage.id }}">
+                                            {{ floor.floor_name }}
+                                        </option>
+                                    {% endfor %}
+                                {% endfor %}
+
+                        </select>
+                    </div>
+
+
+                </div>
+
+
+                <div class="parking-table-container" id="parking-table-container" style="display: none;">
+
+                    <h3>Parking Spots</h3>
+
+                    <table class="parking-spots-table">
+
+                        <thead>
+                            <tr>
+                                <th>Spot Number</th>
+                                <th>Vehicle Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="parking-spots-body">
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="parking-table-actions">
+
+                        <button type="button" id="save-parking-changes" class="garage-submit-button">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="{{ url_for('static', filename='js/parking_spots.js') }}"></script>
+
+</body>
+</html>

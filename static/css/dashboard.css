@@ -129,6 +129,16 @@ body {
     flex-direction: column;
     align-items: flex-end;
     gap: 15px;
+
+    pointer-events: none;
+}
+
+.floating-menu.is-open {
+    pointer-events: auto;
+}
+
+.floating-home-button {
+    pointer-events: auto;
 }
 
 /* Main Home Button */
@@ -499,3 +509,10 @@ body {
 .reservation-details strong {
     color: #7025f5;
 }
+
+
+
+
+
+
+

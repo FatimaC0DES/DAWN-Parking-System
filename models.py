@@ -14,6 +14,8 @@ class User(db.Model, UserMixin):
      phone_number = db.Column(db.String(20), nullable=True)
      role =db.Column(db.String(20), nullable=False, default='customer')
      
+     is_active = db.Column(db.Boolean, nullable=False, default=True)
+     
      #securely save and verify passwords
      def set_password(self, password):
          self.password = generate_password_hash(password)

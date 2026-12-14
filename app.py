@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 import click
 from flask_login import login_user, logout_user, login_required, current_user
 from config import Config
@@ -33,7 +33,7 @@ def create_app():
             
             user = User.query.filter_by(email=email).first()
             
-            if user and user.check_password(password):
+            if user and user.is_active and user.check_password(password):
                 login_user(user)
                 
                 if user.role == 'customer':
@@ -236,6 +236,143 @@ def create_app():
         
         return render_template('admin_garages.html', garages=garages)
     
+  
+    @app.route('/admin/parking-spots')
+    @login_required
+    def admin_parking_spots():
+
+        if current_user.role != 'admin':
+            return 'Access denied', 403
+
+        garages = Garage.query.all()
+
+        return render_template(
+            'admin_parking_spots.html',
+            garages=garages
+        )
+        
+    @app.route('/admin/parking-spots/<int:floor_id>')
+    @login_required
+    def get_parking_spots(floor_id):
+
+        if current_user.role != 'admin':
+            return jsonify({'error': 'Access denied'}), 403
+        
+        floor = db.session.get(GarageFloor, floor_id)
+
+        if not floor:
+            return jsonify({'error': 'Floor not found'}), 404
+
+        spots = ParkingSpot.query.filter_by(floor_id=floor_id).order_by(ParkingSpot.spot_number).all()
+
+        return jsonify([
+            {
+                'id': spot.id,
+                'spot_number': spot.spot_number,
+                'vehicle_type': spot.vehicle_type,
+                'status': spot.status
+            }
+            for spot in spots
+        ])
+  
+    @app.route('/admin/parking-spots/save', methods=['POST'])
+    @login_required
+    def save_parking_spots():
+
+        if current_user.role != 'admin':
+            return jsonify({'error': 'Access denied'}), 403
+        
+        data = request.get_json()
+
+        if not data:
+            return jsonify({'error': 'No data received.'}), 400
+
+        floor_id = data.get('floor_id')
+        changes = data.get('changes')
+        
+        try:
+            floor_id = int(floor_id)
+        except (TypeError, ValueError):
+            return jsonify({'error': 'Invalid floor selected.'}), 400
+
+        floor = db.session.get(GarageFloor, floor_id)
+
+        if not floor:
+            return jsonify({'error': 'Floor not found.'}), 404
+
+        if not isinstance(changes, list) or not changes:
+            return jsonify({'error': 'No parking spot changes received.'}), 400
+        
+        allowed_vehicle_types = [
+            'Regular Cars',
+            'Motorcycles',
+            'Large Cars'
+        ]
+        
+        updated_spots = []
+        seen_spot_ids = set()
+        
+        for change in changes:
+
+            if not isinstance(change, dict):
+                return jsonify({'error': 'Invalid parking spot data.'}), 400
+
+            spot_id = change.get('id')
+            vehicle_type = change.get('vehicle_type')
+
+            try:
+                spot_id = int(spot_id)
+            except (TypeError, ValueError):
+                return jsonify({'error': 'Invalid parking spot ID.'}), 400
+            
+            if spot_id in seen_spot_ids:
+                return jsonify({'error': 'Duplicate parking spot submitted.'}), 400
+
+            seen_spot_ids.add(spot_id)
+            
+            if vehicle_type not in allowed_vehicle_types:
+                return jsonify({'error': 'Invalid vehicle type.'}), 400
+            
+            spot = db.session.get(ParkingSpot, spot_id)
+
+            if not spot or spot.floor_id != floor_id:
+                return jsonify({'error': 'Parking spot not found in this floor.'}), 404
+            
+            status = change.get('status')
+
+            if status is not None:
+
+                if status not in ['Available', 'Unavailable']:
+                    return jsonify({'error': 'Invalid parking spot status.'}), 400
+
+                if spot.status not in ['Available', 'Unavailable']:
+                    return jsonify({
+                        'error': 'Reserved or occupied spots cannot be manually changed.'
+                    }), 400
+            
+            updated_spots.append({
+                'spot': spot,
+                'vehicle_type': vehicle_type,
+                'status': status
+            })
+        
+        for item in updated_spots:
+
+            spot = item['spot']
+            spot.vehicle_type = item['vehicle_type']
+
+            if item['status'] is not None:
+                spot.status = item['status']
+                
+        try:
+            db.session.commit()
+            return jsonify({'message': 'Parking spots updated successfully.'}), 200
+
+        except Exception:
+            db.session.rollback()
+            return jsonify({'error': 'An error occurred while saving parking spot changes.'}), 500
+        
+
     
     @app.route('/admin/garages/<int:garage_id>/edit', methods=['POST'])
     @login_required
@@ -398,49 +535,165 @@ def create_app():
     @app.route('/admin/attendants/create', methods=['GET', 'POST'])
     @login_required
     def create_attendant():
+
         if current_user.role != 'admin':
             return 'Access denied', 403
-        
+
         if request.method == 'POST':
-            first_name = request.form.get('first_name').strip()
-            last_name = request.form.get('last_name').strip()
-            email = request.form.get('email').strip().lower()
-            phone_number = request.form.get('phone_number').strip()
-            password = request.form.get('password')
-            confirm_password = request.form.get('confirm_password')
-            
+
+            first_name = request.form.get('first_name', '').strip()
+            last_name = request.form.get('last_name', '').strip()
+            email = request.form.get('email', '').strip().lower()
+            phone_number = request.form.get('phone_number', '').strip()
+            password = request.form.get('password', '')
+            confirm_password = request.form.get('confirm_password', '')
+
+            role = request.form.get('role', 'attendant')
+
+            if role not in ['admin', 'attendant', 'customer']:
+                flash('Please select a valid account role.')
+                return redirect(url_for('create_attendant'))
+
+            if not all([first_name, last_name, email, password, confirm_password]):
+                flash('Please complete all required fields.')
+                return redirect(url_for('create_attendant'))
+
             if password != confirm_password:
                 flash('Passwords do not match.')
                 return redirect(url_for('create_attendant'))
-            
+
             existing_user = User.query.filter_by(email=email).first()
-            
+
             if existing_user:
                 flash('An account with this email already exists.')
                 return redirect(url_for('create_attendant'))
-            
+
             new_user = User(
-                first_name = first_name,
-                last_name = last_name,
-                email = email,
-                phone_number = phone_number or None,
-                role='attendant'
+                first_name=first_name,
+                last_name=last_name,
+                email=email,
+                phone_number=phone_number or None,
+                role=role
             )
-            
+
             new_user.set_password(password)
-            
+
             db.session.add(new_user)
             db.session.flush()
-            
-            new_attendant = Attendant(user_id=new_user.id)
-            
-            db.session.add(new_attendant)
+
+            if role == 'attendant':
+                new_attendant = Attendant(user_id=new_user.id)
+                db.session.add(new_attendant)
+
             db.session.commit()
-            
-            flash('Attendant account created successfully!')
+
+            flash('Account created successfully!')
             return redirect(url_for('create_attendant'))
+
+        admins = User.query.filter_by(role='admin').all()
         
-        return render_template('create_attendant.html')
+        attendants = User.query.filter_by(role='attendant').all()
+        
+        customers = User.query.filter_by(role='customer').all()
+
+        return render_template(
+            'create_attendant.html',
+            admins=admins,
+            attendants=attendants,
+            customers=customers
+        )
+    
+    
+    @app.route('/admin/users/<int:user_id>/edit', methods=['POST'])
+    @login_required
+    def edit_user(user_id):
+
+        if current_user.role != 'admin':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        user = db.session.get(User, user_id)
+
+        if not user:
+            return jsonify({'error': 'User not found.'}), 404
+
+        data = request.get_json()
+
+        if not data:
+            return jsonify({'error': 'No data received.'}), 400
+
+        first_name = data.get('first_name', '').strip()
+        last_name = data.get('last_name', '').strip()
+        email = data.get('email', '').strip().lower()
+        phone_number = data.get('phone_number', '').strip()
+
+        if not all([first_name, last_name, email]):
+            return jsonify({'error': 'Please complete all required fields.'}), 400
+
+        existing_user = User.query.filter(
+            User.email == email,
+            User.id != user_id
+        ).first()
+
+        if existing_user:
+            return jsonify({'error': 'This email is already in use.'}), 400
+
+        user.first_name = first_name
+        user.last_name = last_name
+        user.email = email
+        user.phone_number = phone_number or None
+
+        try:
+            db.session.commit()
+            return jsonify({'message': 'User updated successfully.'}), 200
+
+        except Exception:
+            db.session.rollback()
+            return jsonify({'error': 'An error occurred while updating the user.'}), 500
+    
+    
+    @app.route('/admin/users/<int:user_id>/status', methods=['POST'])
+    @login_required
+    def update_user_status(user_id):
+
+        if current_user.role != 'admin':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        user = db.session.get(User, user_id)
+
+        if not user:
+            return jsonify({'error': 'User not found.'}), 404
+
+        if user.id == current_user.id:
+            return jsonify({
+                'error': 'You cannot deactivate your own account.'
+            }), 400
+
+        data = request.get_json()
+
+        if not data or data.get('action') not in ['deactivate', 'reactivate']:
+            return jsonify({'error': 'Invalid account action.'}), 400
+
+        action = data.get('action')
+
+        user.is_active = action == 'reactivate'
+
+        try:
+            db.session.commit()
+
+            return jsonify({
+                'message': f'Account {action}d successfully.',
+                'is_active': user.is_active
+            }), 200
+
+        except Exception:
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while updating the account.'
+            }), 500
+    
+    
+    
     
     @app.route('/logout')
     @login_required
