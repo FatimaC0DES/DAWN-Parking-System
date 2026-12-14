@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Parking | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_booking.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="admin-dashboard customer-booking-page">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        <a href="{{ url_for('customer_dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- Booking Content -->
+    <main class="customer-booking-content">
+
+        <div class="customer-booking-heading">
+            <h2>Book a Parking Spot</h2>
+
+            <p>Choose your parking location and vehicle to get started.</p>
+        </div>
+
+        <section class="garage-glass-panel customer-booking-panel">
+
+            <div class="garage-section active">
+                <!-- Parking Details -->
+
+                <h3 class="garage-subheading">Parking Details</h3>
+
+
+                <div class="parking-details-grid">
+
+                    <div class="garage-form-group">
+
+                        <label for="garage">Select Garage</label>
+
+                        <select id="garage" name="garage_id" required>
+                            <option value="">Choose a garage</option>
+
+                            {% for garage in garages %}
+                                <option value="{{ garage.id }}">
+                                    {{ garage.garage_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                    </div>
+
+
+                    <div class="garage-form-group">
+
+                        <label for="floor">Select Floor</label>
+
+                        <select id="floor" name="floor_id" required disabled>
+                            <option value="">Choose a floor</option>
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Vehicle Details -->
+
+                <h3 class="garage-subheading">Vehicle Details</h3>
+
+                
+
+                <div class="garage-form-group">
+
+                    <label for="vehicle">Select Vehicle</label>
+
+                    <select id="vehicle" name="vehicle_id" required disabled>
+                        <option value="">Choose a vehicle</option>
+                        <option value="new">+ Add New Vehicle</option>
+                    </select>
+
+                </div>
+
+
+                <h3 class="garage-subheading">Parking Spot</h3>
+
+                    <div class="garage-form-group">
+
+                        <label for="parking-spot">Selected Parking Spot</label>
+
+                        <div class="parking-spot-selector">
+
+                            <input
+                                type="text"
+                                id="parking-spot"
+                                name="spot_id"
+                                placeholder="Select an available parking spot"
+                                readonly
+                                required
+                                disabled
+                            >
+
+                            <button type="button" id="choose-spot-button" disabled>
+                                Choose Spot
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                <!-- Reservation Period -->
+
+                <h3 class="garage-subheading">Reservation Period</h3>
+
+                <div class="reservation-period-grid">
+
+                    <div class="garage-form-group">
+
+                        <label for="start-time">Start Date and Time</label>
+
+                        <input
+                            type="datetime-local"
+                            id="start-time"
+                            name="start_time"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="garage-form-group">
+
+                        <label for="end-time">End Date and Time</label>
+
+                        <input
+                            type="datetime-local"
+                            id="end-time"
+                            name="end_time"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment Details -->
+
+                <h3 class="garage-subheading">Payment Details</h3>
+
+                <div class="garage-form-group">
+
+                    <label for="payment-type">Payment Type</label>
+
+                    <select id="payment-type" name="payment_type" required>
+
+                        <option value="">Select Payment Type</option>
+
+                        <option value="Bank Transfer">Bank Transfer</option>
+
+                        <option value="Card">Card</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Proceed Button -->
+
+                <button type="button" class="garage-submit-button" id="proceed-booking">
+                    Proceed
+                </button>
+
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script src="{{ url_for('static', filename='js/customer_booking.js') }}"></script>
+
+
+</body>
+</html>

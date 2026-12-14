@@ -100,6 +100,46 @@ def create_app():
         
         return render_template('customer_dashboard.html')
     
+    @app.route('/customer/booking')
+    @login_required
+    def customer_booking():
+
+        if current_user.role != 'customer':
+            return 'Access denied', 403
+
+        garages = Garage.query.order_by(Garage.garage_name).all()
+
+        return render_template(
+            'customer_booking.html',
+            garages=garages
+        )
+        
+    @app.route('/customer/booking/floors/<int:garage_id>')
+    @login_required
+    def get_customer_garage_floors(garage_id):
+
+        if current_user.role != 'customer':
+            return jsonify({'error': 'Access denied'}), 403
+
+        garage = db.session.get(Garage, garage_id)
+
+        if not garage:
+            return jsonify({'error': 'Garage not found'}), 404
+
+        floors = GarageFloor.query.filter_by(
+            garage_id=garage_id
+        ).order_by(GarageFloor.floor_number).all()
+
+        return jsonify([
+            {
+                'floor_id': floor.floor_id,
+                'floor_name': floor.floor_name
+            }
+            for floor in floors
+        ])
+    
+    
+    
     @app.route('/attendant/dashboard')
     @login_required
     def attendant_dashboard():

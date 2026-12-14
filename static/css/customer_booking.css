@@ -1,0 +1,265 @@
+/* Customer Booking Page */
+
+/* Parking Spot Selector */
+
+.parking-spot-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.parking-spot-selector input {
+    flex: 1;
+}
+
+.parking-spot-selector button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #7025f5;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.parking-spot-selector button:hover:not(:disabled) {
+    background: #5b19d6;
+    transform: translateY(-2px);
+}
+
+.parking-spot-selector button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Customer Booking Page Layout */
+
+.customer-booking-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    color: #292331;
+}
+
+.customer-booking-heading {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.customer-booking-heading h2 {
+    color: #633b82;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.customer-booking-heading p {
+    color: #74677d;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.customer-booking-panel {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 40px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(92, 55, 120, 0.12);
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+
+/* Responsive Customer Booking Page */
+
+@media (max-width: 650px) {
+
+    .customer-booking-content {
+        width: 94%;
+    }
+
+    .customer-booking-panel {
+        padding: 25px 20px;
+    }
+
+    .parking-spot-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .parking-spot-selector button {
+        width: 100%;
+    }
+
+}
+
+
+/* Parking Details - Two Column Layout */
+
+.parking-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 35px;
+    row-gap: 0;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 650px) {
+
+    .parking-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Customer Booking Form Styling */
+
+.customer-booking-page .customer-booking-panel .garage-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.customer-booking-page .customer-booking-panel label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #51445d;
+}
+
+.customer-booking-page .customer-booking-panel input,
+.customer-booking-page .customer-booking-panel select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(115, 82, 140, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #292331;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.customer-booking-page .customer-booking-panel input:focus,
+.customer-booking-page .customer-booking-panel select:focus {
+    border-color: #9162b5;
+    box-shadow: 0 0 0 3px rgba(145, 98, 181, 0.12);
+}
+
+
+
+/* Customer Booking Buttons */
+
+.customer-booking-page .garage-submit-button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 13px 55px;
+    border: none;
+    border-radius: 12px;
+    background: #8050a3;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.customer-booking-page .garage-submit-button:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+.customer-booking-page .parking-spot-selector button {
+    background: #8050a3;
+    border-radius: 12px;
+}
+
+.customer-booking-page .parking-spot-selector button:hover:not(:disabled) {
+    background: #693b8b;
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+
+/* Booking Section Headings */
+
+.customer-booking-page .customer-booking-panel .garage-subheading {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    color: #633b82;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(115, 82, 140, 0.15);
+}
+
+.customer-booking-page .garage-section > .garage-subheading:first-child {
+    margin-top: 0;
+}
+
+
+/* Section Descriptions */
+
+.customer-booking-page .customer-booking-panel .garage-description {
+    color: #74677d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+
+/* Consistent Booking Form Widths */
+
+.customer-booking-page .garage-section > .garage-form-group {
+    width: calc(50% - 17.5px);
+}
+
+.customer-booking-page .parking-spot-selector {
+    width: 100%;
+}
+
+.customer-booking-page .parking-spot-selector input {
+    min-width: 0;
+}
+
+@media (max-width: 650px) {
+
+    .customer-booking-page .garage-section > .garage-form-group {
+        width: 100%;
+    }
+
+}
+
+
+/* Reservation Period - Two Column Layout */
+
+.reservation-period-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 35px;
+    row-gap: 5px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 650px) {
+    .reservation-period-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -271,7 +271,7 @@ class Payment(db.Model):
     )
     
     payment_type = db.Column(
-    db.Enum('Online', 'Cash', 'POS', 'Bank Transfer', name='payment_type'),
+    db.Enum('Cash', 'POS', 'Bank Transfer', 'Card', name='payment_type'),
     nullable=False
     )
     

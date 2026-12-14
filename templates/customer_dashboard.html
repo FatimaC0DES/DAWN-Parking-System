@@ -1,15 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard | Dawn Parking</title>
-</head>
-<body>
 
-    <h1>Customer Dashboard</h1>
-    <p>Welcome to Dawn Parking!</p>
-    <a href="{{ url_for('logout') }}">Log out</a>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="customer-dashboard">
+
+        <header class="dashboard-header">
+            <div class="dawn-logo">
+                <span class="logo-box">D</span>
+                <span>DAWN LT.</span>
+            </div>
+
+            <a href="{{ url_for('logout') }}">Log out</a>
+        </header>
+
+        <main class="dashboard-content">
+
+            <h1>Customer Dashboard</h1>
+            <p>Welcome to Dawn Parking!</p>
+
+            <section class="dashboard-actions">
+
+                <a href="{{ url_for('customer_booking') }}" class="action-card">
+                    <h3>Book Parking Spot</h3>
+                    <p>Find and reserve your preferred parking space.</p>
+                </a>
+
+                <a href="#" class="action-card">
+                    <h3>My Reservations</h3>
+                    <p>View and manage your parking reservations.</p>
+                </a>
+
+                <a href="#" class="action-card">
+                    <h3>My Vehicles</h3>
+                    <p>View and manage your registered vehicles.</p>
+                </a>
+
+            </section>
+
+        </main>
+
+        <!-- Floating Action Menu -->
+
+        <div class="floating-menu">
+
+            <div class="floating-actions">
+
+                <a href="{{ url_for('customer_booking') }}">
+                    <span class="action-content">
+                        <span>Book Parking Spot</span>
+                        <span class="action-icon">
+                            <i data-lucide="car-front"></i>
+                        </span>
+                    </span>
+                </a>
+
+                <a href="#">
+                    <span class="action-content">
+                        <span>My Reservations</span>
+                        <span class="action-icon">
+                            <i data-lucide="calendar-days"></i>
+                        </span>
+                    </span>
+                </a>
+
+                <a href="#">
+                    <span class="action-content">
+                        <span>My Vehicles</span>
+                        <span class="action-icon">
+                            <i data-lucide="car"></i>
+                        </span>
+                    </span>
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    <span class="action-content">
+                        <span>Log Out</span>
+                        <span class="action-icon">
+                            <i data-lucide="power"></i>
+                        </span>
+                    </span>
+                </a>
+
+            </div>
+
+            <button class="floating-home-button" type="button">
+                <i data-lucide="house"></i>
+            </button>
+
+        </div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
 
 </body>
 </html>
