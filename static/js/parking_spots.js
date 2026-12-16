@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     <td>
                         <select class="parking-vehicle-type" data-spot-id="${spot.id}">
-                            <option value="Regular Cars" ${spot.vehicle_type === 'Regular Cars' ? 'selected' : ''}>Regular Cars</option>
-                            <option value="Motorcycles" ${spot.vehicle_type === 'Motorcycles' ? 'selected' : ''}>Motorcycles</option>
-                            <option value="Large Cars" ${spot.vehicle_type === 'Large Cars' ? 'selected' : ''}>Large Cars</option>
+                            <option value="Regular Car" ${spot.vehicle_type === 'Regular Car' ? 'selected' : ''}>Regular Car</option>
+                            <option value="Motorcycle" ${spot.vehicle_type === 'Motorcycle' ? 'selected' : ''}>Motorcycle</option>
+                            <option value="Large Car" ${spot.vehicle_type === 'Large Car' ? 'selected' : ''}>Large Car</option>
                         </select>
                     </td>
 

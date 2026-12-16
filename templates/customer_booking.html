@@ -24,9 +24,7 @@
             <span>DAWN LT.</span>
         </div>
 
-        <a href="{{ url_for('customer_dashboard') }}">
-            Back to Dashboard
-        </a>
+        
 
     </header>
 
@@ -41,6 +39,9 @@
         </div>
 
         <section class="garage-glass-panel customer-booking-panel">
+            <a href="{{ url_for('customer_dashboard') }}" class="booking-back-link">
+                <i data-lucide="arrow-left"></i>
+            </a>
 
             <div class="garage-section active">
                 <!-- Parking Details -->
@@ -91,39 +92,31 @@
 
                     <label for="vehicle">Select Vehicle</label>
 
-                    <select id="vehicle" name="vehicle_id" required disabled>
+                    <select
+                            id="vehicle"
+                            name="vehicle_id"
+                            data-add-url="{{ url_for('customer_add_vehicle') }}"
+                            required
+                            disabled
+                        >
                         <option value="">Choose a vehicle</option>
                         <option value="new">+ Add New Vehicle</option>
+
+                        {% for vehicle in vehicles %}
+                            <option
+                                value="{{ vehicle.vehicle_id }}"
+                                data-vehicle-type="{{ vehicle.vehicle_type }}"
+                            >
+                                {{ vehicle.license }} — {{ vehicle.vehicle_type }}
+                            </option>
+                        {% endfor %}
+
+                        
                     </select>
 
                 </div>
 
-
-                <h3 class="garage-subheading">Parking Spot</h3>
-
-                    <div class="garage-form-group">
-
-                        <label for="parking-spot">Selected Parking Spot</label>
-
-                        <div class="parking-spot-selector">
-
-                            <input
-                                type="text"
-                                id="parking-spot"
-                                name="spot_id"
-                                placeholder="Select an available parking spot"
-                                readonly
-                                required
-                                disabled
-                            >
-
-                            <button type="button" id="choose-spot-button" disabled>
-                                Choose Spot
-                            </button>
-
-                        </div>
-
-                    </div>
+                
 
 
                 <!-- Reservation Period -->
@@ -161,6 +154,38 @@
                 </div>
 
 
+                <h3 class="garage-subheading">Parking Spot</h3>
+
+                    <div class="garage-form-group">
+
+                        <label for="parking-spot">Selected Parking Spot</label>
+
+                        <div class="parking-spot-selector">
+
+                            <input
+                                type="text"
+                                id="parking-spot"
+                                placeholder="Select an available parking spot"
+                                readonly
+                                required
+                                disabled
+                            >
+
+                            <input
+                                type="hidden"
+                                id="selected-spot-id"
+                                name="spot_id"
+                            >
+
+                            <button type="button" id="choose-spot-button" disabled>
+                                Choose Spot
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
                 <!-- Payment Details -->
 
                 <h3 class="garage-subheading">Payment Details</h3>
@@ -195,6 +220,144 @@
         </section>
 
     </main>
+
+    <!-- Parking Spot Selection Modal -->
+    <div class="parking-spot-modal" id="parking-spot-modal">
+
+        <div class="parking-spot-modal-content">
+
+            <div class="parking-spot-modal-header">
+                <h2>Available Parking Spots</h2>
+
+                <button type="button" id="close-spot-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="available-spots-list" id="available-spots-list">
+
+                <!-- Available parking spots will appear here -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+            <!-- Booking Summary Modal -->
+    <div class="booking-summary-modal" id="booking-summary-modal">
+
+        <div class="booking-summary-modal-content">
+
+            <div class="booking-summary-modal-header">
+                <h2>Reservation Summary</h2>
+
+                <button type="button" id="close-summary-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <p class="booking-summary-description">
+                Please review your booking details before confirming.
+            </p>
+
+            <div class="booking-summary-details" id="booking-summary-details">
+
+                <!-- Booking details will be displayed here -->
+
+            </div>
+
+            <div class="booking-summary-actions">
+
+                <button type="button" id="back-to-booking">
+                    Back
+                </button>
+
+                <button type="button" id="confirm-booking">
+                    Confirm Booking
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+        <!-- Booking Confirmation Modal -->
+        <div
+            class="booking-confirmation-modal"
+            id="booking-confirmation-modal"
+            data-dashboard-url="{{ url_for('customer_dashboard') }}"
+        >
+
+            <div class="booking-confirmation-modal-content">
+
+                <div class="booking-confirmation-modal-header">
+                    <h2>Booking Confirmed</h2>
+
+                    <button type="button" id="close-confirmation-modal">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <div class="booking-confirmation-message">
+                    <div class="confirmation-checkmark">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="checkmark-circle" cx="50" cy="50" r="46"></circle>
+                            <path class="checkmark-tick" d="M28 51 L43 66 L73 35"></path>
+                        </svg>
+                    </div>
+
+                    <p>Your reservation has been successfully created!</p>
+
+                        <span>Ticket reference is:</span>
+
+                        <strong id="ticket-reference">
+                            Will appear after booking is saved
+                        </strong>
+
+                        <button type="button" id="print-ticket">
+                            <i data-lucide="printer"></i>
+                            Print Ticket
+                        </button>
+
+                </div>
+
+                
+
+            </div>
+
+
+
+
+        </div>
+
+
+    <!-- Printable Parking Ticket -->
+    <div class="parking-ticket" id="parking-ticket">
+
+        <div class="parking-ticket-header">
+            <h2>DAWN LT.</h2>
+            <p>Parking Reservation Ticket</p>
+        </div>
+
+        <div class="parking-ticket-details" id="parking-ticket-details">
+
+            <!-- Ticket details will appear here -->
+
+        </div>
+
+        <div class="parking-ticket-footer">
+            <p>Thank you for choosing DAWN LT.</p>
+        </div>
+
+    </div>
+
+
+
+
+
 
     <script>
         lucide.createIcons();

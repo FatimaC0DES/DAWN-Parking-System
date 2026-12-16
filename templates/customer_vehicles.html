@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Vehicles | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_vehicles.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="customer-dashboard customer-vehicles-page">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+    </header>
+
+    <main class="dashboard-content">
+
+        <div class="customer-vehicle-heading">
+            <h1>My Vehicles</h1>
+            <p>View and manage your registered vehicles.</p>
+        </div>
+
+        <section class="garage-glass-panel customer-vehicles-panel">
+            <a href="{{ url_for('customer_dashboard') }}" class="back-to-vehicles">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            
+            <div class="customer-vehicles-list">
+
+                {% if vehicles %}
+
+                    {% for vehicle in vehicles %}
+
+                        <div class="customer-vehicle-item">
+
+                            <div class="vehicle-info">
+
+                                <div class="vehicle-icon">
+                                    {% if vehicle.vehicle_type == 'Regular Car' %}
+                                        <i data-lucide="car-front"></i>
+                                    {% elif vehicle.vehicle_type == 'Motorcycle' %}
+                                        <i data-lucide="bike"></i>
+                                    {% elif vehicle.vehicle_type == 'Large Car' %}
+                                        <i data-lucide="truck"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <h3>{{ vehicle.license }}</h3>
+                                    <p>{{ vehicle.vehicle_type }}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="vehicle-menu-container">
+
+                                <button type="button" class="vehicle-menu-button">
+                                    <i data-lucide="more-vertical"></i>
+                                </button>
+
+                                <div class="vehicle-dropdown-menu">
+                                    <button
+                                        type="button"
+                                        class="delete-vehicle-button"
+                                        data-vehicle-id="{{ vehicle.vehicle_id }}"
+                                    >
+                                        <i data-lucide="trash-2"></i>
+                                        <span>Delete</span>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-vehicles-message">
+                        <p class="empty-vehicles-title">No vehicles</p>
+                        <p class="empty-vehicles-description">
+                            Registered vehicles will appear here.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+    
+    <!-- Delete Vehicle Confirmation Modal -->
+
+<div class="delete-vehicle-modal" id="delete-vehicle-modal">
+
+    <div class="delete-vehicle-modal-content">
+
+        <h2>Remove Vehicle?</h2>
+
+        <p>
+            Are you sure you want to remove this vehicle from your registered vehicles?
+        </p>
+
+        <div class="delete-modal-actions">
+
+            <button type="button" class="cancel-delete-button">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-delete-button">
+                Yes, Remove
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+    <a href="{{ url_for('customer_add_vehicle') }}" class="add-vehicle-button">
+        <i data-lucide="plus"></i>
+    </a>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+<script src="{{ url_for('static', filename='js/customer_vehicles.js') }}"></script>
+
+</body>
+</html>

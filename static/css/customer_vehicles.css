@@ -1,0 +1,430 @@
+
+/* DAWN Customer Vehicles */
+
+/* Add Vehicle Form */
+
+.customer-vehicle-form-panel {
+    width: 90%;
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(80, 45, 120, 0.08);
+}
+
+.customer-vehicle-form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.customer-vehicle-form-panel .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.customer-vehicle-form-panel label {
+    color: #51445d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.customer-vehicle-form-panel input,
+.customer-vehicle-form-panel select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(115, 82, 140, 0.25);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    color: #292331;
+    font-size: 15px;
+    outline: none;
+}
+
+.customer-vehicle-form-panel input:focus,
+.customer-vehicle-form-panel select:focus {
+    border-color: #9162b5;
+    box-shadow: 0 0 0 3px rgba(145, 98, 181, 0.12);
+}
+
+.save-vehicle-button {
+    align-self: flex-end;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 12px;
+    background: #8050a3;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.save-vehicle-button:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .customer-vehicle-form-panel {
+        padding: 25px 20px;
+    }
+
+    .save-vehicle-button {
+        width: 100%;
+    }
+}
+
+
+/* My Vehicles List Panel */
+
+.customer-vehicles-panel {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(80, 45, 120, 0.08);
+}
+
+.customer-vehicles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* Individual Vehicle Entry */
+
+.customer-vehicle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 25px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(80, 45, 120, 0.05);
+    transition: 0.2s ease;
+}
+
+.customer-vehicle-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(80, 45, 120, 0.1);
+}
+
+.vehicle-info h3 {
+    margin: 0 0 8px;
+    color: #633b82;
+    font-size: 17px;
+}
+
+.vehicle-info p {
+    margin: 0;
+    color: #74677d;
+    font-size: 14px;
+}
+
+
+/* Vehicle Menu Button */
+
+.vehicle-menu-button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #74677d;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.vehicle-menu-button:hover {
+    background: rgba(145, 98, 181, 0.12);
+    color: #693b8b;
+}
+
+.vehicle-menu-button i {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Vehicle Dropdown Menu */
+
+.vehicle-menu-container {
+    position: relative;
+}
+
+.vehicle-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 42px;
+    right: 0;
+    min-width: 140px;
+    padding: 7px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(115, 82, 140, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(50, 30, 80, 0.12);
+    z-index: 10;
+}
+
+.vehicle-dropdown-menu.show {
+    display: block;
+}
+
+.delete-vehicle-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #d64545;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.delete-vehicle-button:hover {
+    background: rgba(145, 98, 181, 0.12);
+}
+
+.delete-vehicle-button i {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* Floating Add Vehicle Button */
+
+.add-vehicle-button {
+    position: fixed;
+    right: 35px;
+    bottom: 35px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #8050a3;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(105, 59, 139, 0.18);
+    transition: 0.2s ease;
+    z-index: 20;
+}
+
+.add-vehicle-button:hover {
+    background: #693b8b;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(105, 59, 139, 0.22);
+}
+
+.add-vehicle-button i {
+    width: 28px;
+    height: 28px;
+}
+
+
+
+/* My Vehicles and Add Vehicle Page Headings */
+
+.customer-vehicles-page .dashboard-content > h1 {
+    color: #633b82;
+}
+
+.customer-vehicles-page .dashboard-content > p {
+    color: #74677d;
+}
+
+
+/* Back to My Vehicles Link */
+
+.back-to-vehicles {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    margin-bottom: 20px;
+    color: #693b8b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-to-vehicles:hover {
+    color: #8050a3;
+}
+
+.back-to-vehicles i {
+    width: 17px;
+    height: 17px;
+    margin-bottom: 20px;
+}
+
+
+/* Add Vehicle Page Heading */
+
+.customer-vehicle-heading {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.customer-vehicle-heading h1 {
+    color: #633b82;
+    font-size: 25px;
+    margin: 0 0 5px;
+}
+
+.customer-vehicle-heading p {
+    color: #74677d;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Empty Vehicles Message */
+
+.empty-vehicles-message {
+    text-align: center;
+    padding: 35px 15px;
+    font-family: inherit;
+}
+
+.empty-vehicles-title {
+    margin: 0 0 7px;
+    color: rgba(99, 59, 130, 0.65);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.empty-vehicles-description {
+    margin: 0;
+    color: rgba(116, 103, 125, 0.65);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Vehicle Type Icon */
+
+.vehicle-icon {
+    display: flex;
+    align-items: center;
+    color: #644c77;
+    margin-right: 12px;
+}
+
+.vehicle-icon i {
+    width: 36px;
+    height: 36px;
+    stroke-width: 2;
+}
+
+
+/* Delete Vehicle Confirmation Modal */
+
+.delete-vehicle-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background: rgba(41, 35, 49, 0.35);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+}
+
+.delete-vehicle-modal.show {
+    display: flex;
+}
+
+.delete-vehicle-modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(80, 45, 120, 0.15);
+}
+
+.delete-vehicle-modal-content h2 {
+    margin: 0 0 12px;
+    color: #633b82;
+    font-size: 20px;
+}
+
+.delete-vehicle-modal-content p {
+    margin: 0 0 25px;
+    color: #74677d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancel-delete-button,
+.confirm-delete-button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-delete-button {
+    background: rgba(145, 98, 181, 0.12);
+    color: #693b8b;
+}
+
+.confirm-delete-button {
+    background: #8050a3;
+    color: white;
+}
+
+.confirm-delete-button:hover {
+    background: #693b8b;
+}
+
+@media (max-width: 450px) {
+    .delete-vehicle-modal-content {
+        padding: 28px 20px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column;
+    }
+}

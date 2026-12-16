@@ -1,0 +1,249 @@
+/* My Reservations Heading */
+
+.customer-reservation-heading {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.customer-reservation-heading h1 {
+    color: #633b82;
+    font-size: 25px;
+    margin: 0 0 5px;
+}
+
+.customer-reservation-heading p {
+    color: #74677d;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* My Reservations Panel */
+
+.customer-reservations-panel {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(80, 45, 120, 0.08);
+}
+
+.customer-reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* Reservation Row */
+
+.customer-reservation-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(80, 45, 120, 0.05);
+    transition: 0.2s ease;
+}
+
+.customer-reservation-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(80, 45, 120, 0.1);
+}
+
+
+.reservation-info {
+    flex: 1;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.reservation-info h3 {
+    margin: 0 0 8px;
+    color: #633b82;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.reservation-info p {
+    margin: 4px 0;
+    color: #74677d;
+    font-size: 13px;
+}
+
+
+/* Reservation Status */
+
+.reservation-info .reservation-status {
+    display: inline-block;
+    width: fit-content;
+    margin: 5px 0 0;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(112, 37, 245, 0.10);
+    color: #633b82;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Empty Reservations Message */
+
+.empty-reservations-message {
+    text-align: center;
+    padding: 35px 15px;
+    font-family: inherit;
+}
+
+.empty-reservations-title {
+    margin: 0 0 7px;
+    color: rgba(99, 59, 130, 0.65);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.empty-reservations-description {
+    margin: 0;
+    color: rgba(116, 103, 125, 0.65);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* Reservation Dropdown Menu */
+
+.reservation-menu-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.reservation-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #644c77;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reservation-menu-button:hover {
+    background: rgba(112, 37, 245, 0.08);
+}
+
+.reservation-menu-button i {
+    width: 20px;
+    height: 20px;
+}
+
+.reservation-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    min-width: 180px;
+    padding: 7px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(92, 55, 120, 0.14);
+    backdrop-filter: blur(15px);
+    z-index: 10;
+}
+
+.reservation-dropdown-menu.show {
+    display: block;
+}
+
+
+.reservation-dropdown-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #51445e;
+    font-size: 13px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reservation-dropdown-menu button:hover {
+    background: rgba(112, 37, 245, 0.08);
+}
+
+.reservation-dropdown-menu button i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Reservation Details */
+
+.reservation-info {
+    flex: 1;
+}
+
+.reservation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.reservation-detail {
+    margin: 0 !important;
+    padding: 1px 0;
+    color: #74677d;
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+.reservation-detail span {
+    color: #633b82;
+    font-weight: 600;
+}
+
+
+
+
+/* Back Arrow */
+
+.customer-reservations-panel .back-to-vehicles {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 20px;
+    color: #693b8b;
+    transition: 0.2s ease;
+}
+
+.customer-reservations-panel .back-to-vehicles:hover {
+    color: #8050a3;
+}
+
+.customer-reservations-panel .back-to-vehicles i {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 0;
+}
+

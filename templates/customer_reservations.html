@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reservations | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_vehicles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_reservations.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="customer-dashboard customer-reservations-page">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+    </header>
+
+    <main class="dashboard-content">
+
+        <div class="customer-reservation-heading">
+                <h1>My Reservations</h1>
+                <p>View and manage your parking reservations.</p>
+        </div>
+
+        <section class="garage-glass-panel customer-reservations-panel">
+            <a href="{{ url_for('customer_dashboard') }}" class="back-to-vehicles">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            
+            <div class="customer-reservations-list">
+
+                {% if reservations %}
+
+                    {% for reservation in reservations %}
+
+                <div class="customer-reservation-item">
+
+                    <div class="reservation-info">
+
+                        <div class="reservation-details">
+
+                            <p class="reservation-detail">
+                                <span>Ticket Reference:</span>
+                                {{ reservation.ticket_reference }}
+                            </p>
+
+                            <p class="reservation-detail">
+                                <span>Garage:</span>
+                                {{ reservation.spot.floor.garage.garage_name }}
+                            </p>
+
+                            <p class="reservation-detail">
+                                <span>Floor:</span>
+                                {{ reservation.spot.floor.floor_name }}
+                            </p>
+
+                            <p class="reservation-detail">
+                                <span>Spot:</span>
+                                {{ reservation.spot.spot_number }}
+                            </p>
+
+                            <p class="reservation-detail">
+                                <span>Date and Time:</span>
+                                From {{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}
+                                To {{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}
+                            </p>
+
+                            <p class="reservation-status">
+                                {% if reservation.parking_activity %}
+                                    Confirmed
+                                {% else %}
+                                    Reserved
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="reservation-menu-container">
+
+                        <button type="button" class="reservation-menu-button">
+                            <i data-lucide="more-vertical"></i>
+                        </button>
+
+                        <div class="reservation-dropdown-menu">
+
+                            <button type="button" class="print-receipt-button">
+                                <i data-lucide="printer"></i>
+                                <span>Print Receipt</span>
+                            </button>
+
+                            {% if not reservation.parking_activity %}
+                                <button type="button" class="cancel-reservation-button">
+                                    <i data-lucide="x-circle"></i>
+                                    <span>Cancel Reservation</span>
+                                </button>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-reservations-message">
+                        <p class="empty-reservations-title">No reservations</p>
+                        <p class="empty-reservations-description">
+                            Your parking reservations will appear here.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+    
+
+
+
+
+
+    
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+<script src="{{ url_for('static', filename='js/customer_reservations.js') }}"></script>
+
+</body>
+</html>
+

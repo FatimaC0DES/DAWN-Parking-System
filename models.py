@@ -143,9 +143,10 @@ class ParkingSpot(db.Model):
     spot_number = db.Column(db.String(20), nullable=False)
     
     vehicle_type = db.Column(
-        db.Enum('Regular Cars','Motorcycles','Large Cars', name='parking_vehicle_type'), 
+        db.Enum('Regular Car', 'Motorcycle', 'Large Car', name='vehicle_type'),
         nullable=False
     )
+    
     
     status = db.Column(
         db.Enum('Available', 'Reserved','Occupied','Unavailable', name= 'parking_spot_status'),
@@ -169,9 +170,10 @@ class Vehicle(db.Model):
     license = db.Column(db.String(20), unique=True, nullable=False)
     
     vehicle_type = db.Column(
-        db.Enum('Regular Cars', 'Motorcycles', 'Large Cars', name='vehicle_type'),
+        db.Enum('Regular Car', 'Motorcycle', 'Large Car', name='vehicle_type'),
         nullable = False                             
     )
+    is_active = db.Column(db.Boolean, nullable=False, default=True)
     
     #flask recognize vehicle relationships
     reservations = db.relationship(

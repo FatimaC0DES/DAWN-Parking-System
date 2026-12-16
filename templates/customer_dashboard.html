@@ -19,12 +19,11 @@
                 <span>DAWN LT.</span>
             </div>
 
-            <a href="{{ url_for('logout') }}">Log out</a>
         </header>
 
         <main class="dashboard-content">
 
-            <h1>Customer Dashboard</h1>
+            <h1>Your Dashboard</h1>
             <p>Welcome to Dawn Parking!</p>
 
             <section class="dashboard-actions">
@@ -34,15 +33,17 @@
                     <p>Find and reserve your preferred parking space.</p>
                 </a>
 
-                <a href="#" class="action-card">
+                <a href="{{ url_for('customer_vehicles') }}" class="action-card">
+                    <h3>My Vehicles</h3>
+                    <p>View and manage your registered vehicles.</p>
+                </a>
+
+                <a href="{{ url_for('customer_reservations') }}" class="action-card">
                     <h3>My Reservations</h3>
                     <p>View and manage your parking reservations.</p>
                 </a>
 
-                <a href="#" class="action-card">
-                    <h3>My Vehicles</h3>
-                    <p>View and manage your registered vehicles.</p>
-                </a>
+                
 
             </section>
 
@@ -63,7 +64,16 @@
                     </span>
                 </a>
 
-                <a href="#">
+                <a href="{{ url_for('customer_vehicles') }}">
+                    <span class="action-content">
+                        <span>My Vehicles</span>
+                        <span class="action-icon">
+                            <i data-lucide="car"></i>
+                        </span>
+                    </span>
+                </a>
+
+                <a href="{{ url_for('customer_reservations') }}">
                     <span class="action-content">
                         <span>My Reservations</span>
                         <span class="action-icon">
@@ -72,14 +82,7 @@
                     </span>
                 </a>
 
-                <a href="#">
-                    <span class="action-content">
-                        <span>My Vehicles</span>
-                        <span class="action-icon">
-                            <i data-lucide="car"></i>
-                        </span>
-                    </span>
-                </a>
+                
 
                 <a href="{{ url_for('logout') }}">
                     <span class="action-content">

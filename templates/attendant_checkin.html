@@ -6,11 +6,15 @@
     <title>Check In | Dawn Parking</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_booking.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkin.css') }}">
+
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
 </head>
-<body>
+<body class="admin-dashboard customer-booking-page checkin-page">
 
     <header class="dashboard-header">
 
@@ -23,72 +27,162 @@
 
 </header>
 
-<main class="dashboard-content">
+<main class="customer-booking-content">
 
-    <h1>Customer Check In</h1>
-    <p>Enter the customer's reservation ticket reference to retrieve their booking.</p>
+    <div class="customer-booking-heading">
+        <h2>Customer Check In</h2>
+        <p>Enter the customer's reservation ticket reference to retrieve their booking.</p>
+    </div>
 
-    <section class="checkin-container">
+    <section class="garage-glass-panel customer-booking-panel">
 
-    <form method="POST">
+    <div class="garage-section active">
 
-        <label for="ticket_reference">Reservation Ticket Reference</label>
+        <h3 class="garage-subheading">Reservation Details</h3>
 
-        <input
-            type="text"
-            id="ticket_reference"
-            name="ticket_reference"
-            placeholder="Enter ticket reference"
-            required
-        >
+        <form method="POST">
 
-        <button type="submit">Search Reservation</button>
+            <div class="garage-form-group">
 
-    </form>
+                <label for="ticket_reference">Reservation Ticket Reference</label>
+
+                <input
+                    type="text"
+                    id="ticket_reference"
+                    name="ticket_reference"
+                    placeholder="Enter ticket reference"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="garage-submit-button">
+                Search Reservation
+            </button>
+
+        </form>
+
+    </div>
 
 </section>
 
 {% if reservation %}
 
-<section class="checkin-container reservation-details">
+<section class="garage-glass-panel customer-booking-panel reservation-details">
 
-    <h2>Reservation Found</h2>
+    <div class="garage-section active">
 
-    <p><strong>Ticket Reference:</strong> {{ reservation.ticket_reference }}</p>
+        <h3 class="garage-subheading">Reservation Found</h3>
 
-    <p><strong>Reservation Status:</strong> {{ reservation.reservation_status }}</p>
+        <div class="booking-summary-details">
 
-    <p><strong>Customer:</strong>
-        {% if reservation.customer %}
-            {{ reservation.customer.first_name }} {{ reservation.customer.last_name }}
+            <div class="booking-summary-row">
+                <span>Ticket Reference</span>
+                <strong>{{ reservation.ticket_reference }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Reservation Status</span>
+                <strong>{{ reservation.reservation_status }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Customer</span>
+                <strong>
+                    {% if reservation.customer %}
+                        {{ reservation.customer.first_name }} {{ reservation.customer.last_name }}
+                    {% else %}
+                        {{ reservation.walk_in_name }}
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Phone Number</span>
+                <strong>
+                    {% if reservation.customer %}
+                        {{ reservation.customer.phone_number or 'Not provided' }}
+                    {% else %}
+                        {{ reservation.walk_in_phone or 'Not provided' }}
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Vehicle Registration</span>
+                <strong>{{ reservation.vehicle.license }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Vehicle Type</span>
+                <strong>{{ reservation.vehicle.vehicle_type }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Parking Spot</span>
+                <strong>{{ reservation.spot.spot_number }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Parking Floor</span>
+                <strong>{{ reservation.spot.floor.floor_name }}</strong>
+            </div>
+
+            <div class="booking-summary-row">
+                <span>Parking Fee</span>
+                <strong>₦{{ reservation.parking_fee }}</strong>
+            </div>
+
+        </div>
+
+        {% if reservation.spot.status != 'Occupied' %}
+
+        <form method="POST">
+            <input
+                type="hidden"
+                name="ticket_reference"
+                value="{{ reservation.ticket_reference }}"
+            >
+
+            <button type="submit" name="action" value="checkin" class="garage-submit-button">
+                Confirm Check-In
+            </button>
+        </form>
+
         {% else %}
-            {{ reservation.walk_in_name }}
+
+        <p class="checkin-completed-message">Customer has already checked in.</p>
+
         {% endif %}
-    </p>
 
-    <p><strong>Phone Number:</strong>
-        {% if reservation.customer %}
-            {{ reservation.customer.phone_number or 'Not provided' }}
-        {% else %}
-            {{ reservation.walk_in_phone or 'Not provided' }}
-        {% endif %}
-    </p>
-
-    <p><strong>Vehicle Registration:</strong> {{ reservation.vehicle.license }}</p>
-
-    <p><strong>Vehicle Type:</strong> {{ reservation.vehicle.vehicle_type }}</p>
-
-    <p><strong>Parking Spot:</strong> {{ reservation.spot.spot_number }}</p>
-
-    <p><strong>Parking Floor:</strong> {{ reservation.spot.floor.floor_name }}</p>
-
-    <p><strong>Parking Fee:</strong> ₦{{ reservation.parking_fee }}</p>
+    </div>
 
 </section>
 
 {% endif %}
 
+{% if checkin_success %}
+<div class="success-modal-overlay" id="checkin-success-modal">
+    <div class="success-modal">
+        <div class="success-icon">
+            <i data-lucide="check"></i>
+        </div>
+
+        <h2>Check-In Successful!</h2>
+
+        <p>Customer checked in successfully.</p>
+
+        <button type="button" onclick="window.location.href='{{ url_for('attendant_dashboard') }}'">
+            Continue
+        </button>
+    </div>
+</div>
+{% endif %}
+
+
 </main>
+
+
 
 
 <!-- Floating Action Menu -->

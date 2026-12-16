@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Vehicle | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_vehicles.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="customer-dashboard customer-vehicles-page">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+
+        
+    </header>
+
+    
+<main class="dashboard-content">
+
+    <div class="customer-vehicle-heading">
+        <h1>Add Vehicle</h1>
+        <p>Register a vehicle to your DAWN Parking account.</p>
+    </div>
+
+    <section class="garage-glass-panel customer-vehicle-form-panel">
+        <a href="{{ url_for('customer_vehicles') }}" class="back-to-vehicles">
+            <i data-lucide="arrow-left"></i>
+            
+        </a>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="license">Vehicle License Plate</label>
+                <input
+                    type="text"
+                    id="license"
+                    name="license"
+                    maxlength="20"
+                    placeholder="Enter License Plate"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_type">Vehicle Type</label>
+                <select id="vehicle_type" name="vehicle_type" required>
+                    <option value="">Choose vehicle type</option>
+                    <option value="Regular Car">Regular Car</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                    <option value="Large Car">Large Car</option>
+                </select>
+            </div>
+
+            <button type="submit" class="save-vehicle-button">
+                Save Vehicle
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,134 @@
+/* Check-In Success Modal */
+
+.success-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(41, 35, 49, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.success-modal {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(92, 55, 120, 0.2);
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: rgba(128, 80, 163, 0.12);
+    color: #8050a3;
+}
+
+.success-icon i {
+    width: 45px;
+    height: 45px;
+    stroke-width: 2.5;
+}
+
+.success-modal h2 {
+    margin: 0 0 12px;
+    color: #633b82;
+    font-size: 21px;
+}
+
+.success-modal p {
+    margin: 0;
+    color: #74677d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.success-modal button {
+    margin-top: 28px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 10px;
+    background: #8050a3;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.success-modal button:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+@media (max-width: 500px) {
+    .success-modal {
+        padding: 30px 22px;
+    }
+}
+
+
+/* Check-In Success Animation */
+
+.success-icon {
+    border: 3px solid #8050a3;
+    animation: success-pop 0.4s ease forwards;
+}
+
+.success-icon i {
+    animation: success-tick 0.4s ease 0.3s both;
+}
+
+@keyframes success-pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes success-tick {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Check-In Completed Message */
+.checkin-completed-message {
+    margin: 25px 0 0;
+    padding: 14px 18px;
+    text-align: center;
+    color: #633b82;
+    background: rgba(128, 80, 163, 0.10);
+    border: 1px solid rgba(128, 80, 163, 0.20);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
