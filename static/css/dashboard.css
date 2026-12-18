@@ -1,15 +1,44 @@
 
+
 /* DAWN Dashboard - Shared Styling */
 
 * {
     box-sizing: border-box;
+    font-family: inherit;
 }
+
+/* Dashboard Heading Typography */
+
+.dashboard-content h1 {
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+/* Lighter Dashboard Typography */
+
+.dashboard-content h1,
+.dashboard-content h2,
+.dashboard-content h3,
+.action-card,
+.action-card p,
+.action-card span,
+.floating-actions a,
+.checkin-container label,
+.reservation-details p {
+    font-weight: 400;
+}
+
+.action-card h3,
+.reservation-details h2 {
+    font-weight: 500;
+}
+
 
 body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    color: #292331;
+    color: #633b82;
 
     background: linear-gradient(
         120deg,
@@ -80,7 +109,7 @@ body {
     backdrop-filter: blur(12px);
 
     text-decoration: none;
-    color: #30263d;
+    color: #633b82;
 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

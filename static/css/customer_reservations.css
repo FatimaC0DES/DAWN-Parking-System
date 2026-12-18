@@ -247,3 +247,366 @@
     margin-bottom: 0;
 }
 
+
+/* Attendant Activity Toolbar */
+
+.activity-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.activity-toolbar .back-to-vehicles {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.activity-search {
+    position: relative;
+    width: 280px;
+    max-width: 100%;
+}
+
+.activity-search i,
+.activity-search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: #8050a3;
+    pointer-events: none;
+}
+
+.activity-search input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border: 1px solid rgba(128, 80, 163, 0.2);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.55);
+    color: #292331;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+.activity-search input:focus {
+    border-color: #8050a3;
+    box-shadow: 0 0 0 3px rgba(128, 80, 163, 0.1);
+}
+
+.activity-search input::placeholder {
+    color: #74677d;
+}
+
+@media (max-width: 480px) {
+    .activity-search {
+        width: 220px;
+    }
+
+    .activity-search input {
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+/* Cancel Reservation Confirmation Modal */
+
+.reservation-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(41, 35, 49, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.reservation-modal-overlay.show {
+    display: flex;
+}
+
+.reservation-confirmation-modal {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(92, 55, 120, 0.15);
+    text-align: center;
+}
+
+.reservation-confirmation-modal h2 {
+    color: #633b82;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.reservation-confirmation-modal p {
+    color: #74677d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cancel-ticket-reference {
+    color: #633b82 !important;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.reservation-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.reservation-modal-actions button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#cancel-go-back {
+    background: rgba(115, 82, 140, 0.12);
+    color: #633b82;
+}
+
+#confirm-cancellation {
+    background: #8050a3;
+    color: white;
+}
+
+#cancel-go-back:hover,
+#confirm-cancellation:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.18);
+}
+
+#confirm-cancellation:hover {
+    background: #693b8b;
+}
+
+
+/* Undo Check-In Modal Buttons */
+
+#undo-checkin-go-back {
+    background: rgba(115, 82, 140, 0.12);
+    color: #633b82;
+}
+
+#confirm-undo-checkin {
+    background: #8050a3;
+    color: white;
+}
+
+#undo-checkin-go-back:hover,
+#confirm-undo-checkin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.18);
+}
+
+#confirm-undo-checkin:hover {
+    background: #693b8b;
+}
+
+
+
+/* Undo Check-Out Modal Buttons */
+
+#undo-checkout-go-back {
+    background: rgba(115, 82, 140, 0.12);
+    color: #633b82;
+}
+
+#confirm-undo-checkout {
+    background: #8050a3;
+    color: white;
+}
+
+#undo-checkout-go-back:hover,
+#confirm-undo-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.18);
+}
+
+#confirm-undo-checkout:hover {
+    background: #693b8b;
+}
+
+
+
+@media (max-width: 480px) {
+    .reservation-confirmation-modal {
+        padding: 25px 20px;
+    }
+
+    .reservation-modal-actions {
+        flex-direction: column;
+    }
+
+    .reservation-modal-actions button {
+        width: 100%;
+    }
+}
+
+.cancel-reservation-period strong {
+    color: #633b82;
+    font-weight: 700;
+}
+
+
+/* Modal Close Buttons */
+
+.reservation-confirmation-modal {
+    position: relative;
+}
+
+.reservation-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(112, 37, 245, 0.08);
+    color: #633b82;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.reservation-modal-close:hover {
+    background: rgba(112, 37, 245, 0.16);
+    transform: rotate(90deg);
+}
+
+.reservation-modal-close i {
+    width: 18px;
+    height: 18px;
+}
+
+
+
+
+/* Reservation Cancellation Success Animation */
+
+.cancellation-success-modal .success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: rgba(128, 80, 163, 0.12);
+    color: #8050a3;
+    border: 3px solid #8050a3;
+    animation: success-pop 0.4s ease forwards;
+}
+
+.cancellation-success-modal .success-icon i {
+    width: 45px;
+    height: 45px;
+    stroke-width: 2.5;
+    animation: success-tick 0.4s ease 0.3s both;
+}
+
+
+
+/* Cancellation Success Continue Button */
+
+#cancellation-success-continue {
+    background: #8050a3;
+    color: white;
+}
+
+#cancellation-success-continue:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+
+/* Success Icon Animations */
+
+@keyframes success-pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes success-tick {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+
+/* Undo Check-In Success Continue Button */
+
+#undo-checkin-success-continue {
+    background: #8050a3;
+    color: white;
+}
+
+#undo-checkin-success-continue:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+
+
+/* Undo Check-Out Success Continue Button */
+
+#undo-checkout-success-continue {
+    background: #8050a3;
+    color: white;
+}
+
+#undo-checkout-success-continue:hover {
+    background: #693b8b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(105, 59, 139, 0.22);
+}
+
+
+

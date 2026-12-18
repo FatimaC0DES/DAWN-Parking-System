@@ -227,6 +227,8 @@ class Reservation(db.Model):
     start = db.Column(db.DateTime, nullable=False)
     end = db.Column(db.DateTime, nullable=False)
     
+    created_at = db.Column(db.DateTime, nullable=False, default=db.func.now())
+    
     walk_in_name = db.Column(db.String(100), nullable=True)
     walk_in_phone = db.Column(db.String(20), nullable=True)
     

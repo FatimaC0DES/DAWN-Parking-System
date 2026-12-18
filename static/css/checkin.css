@@ -132,3 +132,14 @@
     font-weight: 600;
 }
 
+
+
+.checkin-page .garage-section > .back-to-vehicles {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.checkin-page .garage-section > .garage-subheading {
+    margin-top: 0;
+}
+

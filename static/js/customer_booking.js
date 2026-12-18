@@ -64,6 +64,8 @@ document.addEventListener('DOMContentLoaded', function () {
     
     const ticketReference = document.getElementById('ticket-reference');
 
+    let reservationCreatedAt = '';
+
 
     const dashboardUrl = confirmationModal.dataset.dashboardUrl;
 
@@ -175,6 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const details = [
             ['Ticket Reference', ticketReference.textContent.trim()],
+            ['Reservation Created', reservationCreatedAt],
             ['Garage', garageName],
             ['Floor', floorName],
             ['Vehicle', vehicleDetails],
@@ -268,6 +271,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             ticketReference.textContent = result.ticket_reference;
+
+            reservationCreatedAt = result.created_at;
 
             summaryModal.style.display = 'none';
 

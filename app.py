@@ -134,8 +134,392 @@ def create_app():
 
         return render_template(
             'customer_reservations.html',
-            reservations=reservations
+            reservations=reservations,
+            now=datetime.now()
         )
+        
+    @app.route('/customer/reservations/<int:reservation_id>/receipt')
+    @login_required
+    def get_customer_reservation_receipt(reservation_id):
+
+        if current_user.role != 'customer':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        reservation = Reservation.query.filter_by(
+            reserv_id=reservation_id,
+            user_id=current_user.id
+        ).first()
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+        
+        payment = Payment.query.filter_by(
+            reserv_id=reservation.reserv_id
+        ).first()
+
+        return jsonify({
+            'ticket_reference': reservation.ticket_reference,
+            'created_at': reservation.created_at.strftime('%d %B %Y, %I:%M %p'),
+            'garage': reservation.spot.floor.garage.garage_name,
+            'floor': reservation.spot.floor.floor_name,
+            'spot': reservation.spot.spot_number,
+            'vehicle': reservation.vehicle.license,
+            'vehicle_type': reservation.vehicle.vehicle_type,
+            'start': reservation.start.strftime('%d %B %Y, %I:%M %p'),
+            'end': reservation.end.strftime('%d %B %Y, %I:%M %p'),
+            'parking_fee': float(reservation.parking_fee),
+            'payment_type': payment.payment_type if payment else 'N/A'
+        })
+        
+    
+    
+    @app.route('/attendant/reservations/<int:reservation_id>/receipt')
+    @login_required
+    def get_attendant_reservation_receipt(reservation_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        attendant = Attendant.query.filter_by(
+            user_id=current_user.id
+        ).first()
+
+        if not attendant:
+            return jsonify({'error': 'Attendant record not found.'}), 404
+
+        reservation = Reservation.query.filter(
+            Reservation.reserv_id == reservation_id,
+            db.or_(
+                Reservation.created_by == current_user.id,
+                Reservation.reserv_id.in_(
+                    db.session.query(ParkingActivity.reserv_id).filter(
+                        db.or_(
+                            ParkingActivity.checked_in_by == attendant.att_id,
+                            ParkingActivity.checked_out_by == attendant.att_id
+                        )
+                    )
+                )
+            )
+        ).first()
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+
+        payment = Payment.query.filter_by(
+            reserv_id=reservation.reserv_id
+        ).first()
+
+        return jsonify({
+            'ticket_reference': reservation.ticket_reference,
+            'created_at': reservation.created_at.strftime('%d %B %Y, %I:%M %p'),
+            'garage': reservation.spot.floor.garage.garage_name,
+            'floor': reservation.spot.floor.floor_name,
+            'spot': reservation.spot.spot_number,
+            'vehicle': reservation.vehicle.license,
+            'vehicle_type': reservation.vehicle.vehicle_type,
+            'start': reservation.start.strftime('%d %B %Y, %I:%M %p'),
+            'end': reservation.end.strftime('%d %B %Y, %I:%M %p'),
+            'parking_fee': float(reservation.parking_fee),
+            'payment_type': payment.payment_type if payment else 'N/A'
+        })
+        
+        
+    
+    @app.route('/attendant/reservations/<int:reservation_id>/cancel', methods=['POST'])
+    @login_required
+    def cancel_attendant_reservation(reservation_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        reservation = Reservation.query.filter_by(
+            reserv_id=reservation_id,
+            created_by=current_user.id
+        ).first()
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+
+        if reservation.reservation_status != 'Confirmed':
+            return jsonify({
+                'error': 'This reservation cannot be cancelled.'
+            }), 400
+
+        if reservation.parking_activity:
+            return jsonify({
+                'error': 'A reservation that has been checked in cannot be cancelled.'
+            }), 400
+
+        if reservation.start <= datetime.now():
+            return jsonify({
+                'error': 'Reservations can only be cancelled before their start time.'
+            }), 400
+
+        refund_created = False
+
+        try:
+
+            for payment in reservation.payments:
+
+                if (
+                    payment.payment_status == 'Successful'
+                    and payment.amount > 0
+                    and not payment.refunds
+                ):
+                    refund = Refund(
+                        payment_id=payment.payment_id,
+                        amount=payment.amount,
+                        refund_reason='Attendant cancelled reservation',
+                        refund_date=datetime.now(),
+                        refund_status='Pending',
+                        processed_by=None,
+                        refund_reference='REF-' + secrets.token_hex(6).upper()
+                    )
+
+                    db.session.add(refund)
+                    refund_created = True
+
+            reservation.reservation_status = 'Cancelled'
+
+            other_reservation = Reservation.query.filter(
+                Reservation.spot_id == reservation.spot_id,
+                Reservation.reserv_id != reservation.reserv_id,
+                Reservation.reservation_status == 'Confirmed',
+                Reservation.end > datetime.now(),
+                ~Reservation.reserv_id.in_(
+                    db.session.query(ParkingActivity.reserv_id).filter(
+                        ParkingActivity.check_out_time.isnot(None)
+                    )
+                )
+            ).first()
+
+            if other_reservation:
+
+                if (
+                    other_reservation.parking_activity
+                    and not other_reservation.parking_activity.check_out_time
+                ):
+                    reservation.spot.status = 'Occupied'
+                else:
+                    reservation.spot.status = 'Reserved'
+
+            else:
+                reservation.spot.status = 'Available'
+
+            db.session.commit()
+
+            return jsonify({
+                'message': 'Reservation cancelled successfully.',
+                'refund_created': refund_created
+            }), 200
+
+        except Exception:
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while cancelling the reservation. Please try again.'
+            }), 500
+    
+    
+    # Undo Attendant Check-In
+
+    @app.route('/attendant/reservations/<int:reservation_id>/undo-checkin', methods=['POST'])
+    @login_required
+    def undo_attendant_checkin(reservation_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        reservation = Reservation.query.get(reservation_id)
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+
+        activity = reservation.parking_activity
+        
+        if reservation.reservation_status != 'Confirmed':
+            return jsonify({
+                'error': 'Only confirmed reservations can have their check-in undone.'
+            }), 400
+
+        if not activity:
+            return jsonify({
+                'error': 'This reservation has not been checked in.'
+            }), 400
+
+        if activity.check_out_time:
+            return jsonify({
+                'error': 'A checked-out reservation cannot have its check-in undone.'
+            }), 400
+
+        try:
+
+            reservation.reservation_status = 'Confirmed'
+
+            reservation.spot.status = 'Reserved'
+
+            db.session.delete(activity)
+
+            db.session.commit()
+
+            return jsonify({
+                'message': 'Check-in successfully undone.'
+            }), 200
+
+        except Exception:
+
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while undoing check-in. Please try again.'
+            }), 500
+    
+        
+        
+    @app.route('/customer/reservations/<int:reservation_id>/cancel', methods=['POST'])
+    @login_required
+    def cancel_customer_reservation(reservation_id):
+
+        if current_user.role != 'customer':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        reservation = Reservation.query.filter_by(
+            reserv_id=reservation_id,
+            user_id=current_user.id
+        ).first()
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+
+        if reservation.reservation_status != 'Confirmed':
+            return jsonify({
+                'error': 'This reservation cannot be cancelled.'
+            }), 400
+
+        if reservation.parking_activity:
+            return jsonify({
+                'error': 'A reservation that has been checked in cannot be cancelled.'
+            }), 400
+
+        if reservation.start <= datetime.now():
+            return jsonify({
+                'error': 'Reservations can only be cancelled before their start time.'
+            }), 400
+            
+        refund_created = False
+
+        try:
+            for payment in reservation.payments:
+
+                if (
+                    payment.payment_status == 'Successful'
+                    and payment.amount > 0
+                    and not payment.refunds
+                ):
+                    refund = Refund(
+                        payment_id=payment.payment_id,
+                        amount=payment.amount,
+                        refund_reason='Customer cancelled reservation',
+                        refund_date=datetime.now(),
+                        refund_status='Pending',
+                        processed_by=None,
+                        refund_reference='REF-' + secrets.token_hex(6).upper()
+                    )
+
+                    db.session.add(refund)
+                    refund_created = True
+            reservation.reservation_status = 'Cancelled'
+
+            other_reservation = Reservation.query.filter(
+                Reservation.spot_id == reservation.spot_id,
+                Reservation.reserv_id != reservation.reserv_id,
+                Reservation.reservation_status == 'Confirmed',
+                Reservation.end > datetime.now(),
+                ~Reservation.reserv_id.in_(
+                    db.session.query(ParkingActivity.reserv_id).filter(
+                        ParkingActivity.check_out_time.isnot(None)
+                    )
+                )
+            ).first()
+
+            if other_reservation:
+                
+                if (
+                    other_reservation.parking_activity
+                    and not other_reservation.parking_activity.check_out_time
+                ):
+                    reservation.spot.status = 'Occupied'
+                else:
+                    reservation.spot.status = 'Reserved'
+            else:
+                    
+                reservation.spot.status = 'Available'
+
+            db.session.commit()
+
+            return jsonify({
+                'message': 'Reservation cancelled successfully.',
+                'refund_created': refund_created
+            }), 200
+
+        except Exception:
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while cancelling the reservation. Please try again.'
+            }), 500
+            
+    
+    # Undo Attendant Check-Out
+
+    @app.route('/attendant/reservations/<int:reservation_id>/undo-checkout', methods=['POST'])
+    @login_required
+    def undo_attendant_checkout(reservation_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        reservation = db.session.get(Reservation, reservation_id)
+
+        if not reservation:
+            return jsonify({'error': 'Reservation not found.'}), 404
+
+        activity = reservation.parking_activity
+
+        if reservation.reservation_status != 'Completed':
+            return jsonify({
+                'error': 'Only completed reservations can have their check-out undone.'
+            }), 400
+
+        if not activity or not activity.check_out_time:
+            return jsonify({
+                'error': 'This reservation has not been checked out.'
+            }), 400
+
+        try:
+
+            reservation.reservation_status = 'Confirmed'
+
+            activity.check_out_time = None
+            activity.checked_out_by = None
+
+            reservation.spot.status = 'Occupied'
+
+            db.session.commit()
+
+            return jsonify({
+                'message': 'Check-out successfully undone.'
+            }), 200
+
+        except Exception:
+
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while undoing check-out. Please try again.'
+            }), 500
+            
+        
     
     
     
@@ -510,7 +894,8 @@ def create_app():
             return jsonify({
                 'message': 'Reservation created successfully.',
                 'ticket_reference': ticket_reference,
-                'parking_fee': float(parking_fee)
+                'parking_fee': float(parking_fee),
+                'created_at': reservation.created_at.strftime('%d %B %Y, %I:%M %p')
             }), 201
 
         except Exception:
@@ -534,6 +919,48 @@ def create_app():
         return render_template('attendant_dashboard.html')
     
     
+    @app.route('/attendant/activity')
+    @login_required
+    def attendant_activity():
+
+        if current_user.role != 'attendant':
+            return 'Access denied', 403
+
+        attendant = Attendant.query.filter_by(
+            user_id=current_user.id
+        ).first()
+
+        if not attendant:
+            return 'Attendant record not found', 404
+
+        created_reservations = Reservation.query.filter_by(
+            created_by=current_user.id
+        ).order_by(
+            Reservation.created_at.desc()
+        ).all()
+
+        check_ins = ParkingActivity.query.filter_by(
+            checked_in_by=attendant.att_id
+        ).order_by(
+            ParkingActivity.check_in_time.desc()
+        ).all()
+
+        check_outs = ParkingActivity.query.filter_by(
+            checked_out_by=attendant.att_id
+        ).order_by(
+            ParkingActivity.check_out_time.desc()
+        ).all()
+
+        return render_template(
+            'attendant_activity.html',
+            attendant=attendant,
+            created_reservations=created_reservations,
+            check_ins=check_ins,
+            check_outs=check_outs,
+            now=datetime.now()
+        )
+    
+    
     
     @app.route('/attendant/checkin', methods=['GET', 'POST'])
     @login_required
@@ -555,13 +982,16 @@ def create_app():
                 flash('No reservation found with that ticket reference.')
                 return redirect(url_for('attendant_checkin'))
 
-            if reservation.reservation_status != 'Confirmed':
-                flash('This reservation is not confirmed and cannot be checked in.')
-                return redirect(url_for('attendant_checkin'))
+            
 
             if action == 'checkin':
 
+                if reservation.reservation_status != 'Confirmed':
+                    flash('This reservation is not confirmed and cannot be checked in.')
+                    return redirect(url_for('attendant_checkin'))
+
                 if reservation.parking_activity:
+                    
                     flash('This reservation has already been checked in.')
                     return redirect(url_for('attendant_checkin'))
 
@@ -617,7 +1047,566 @@ def create_app():
         if current_user.role != 'attendant':
             return 'Access denied', 403
 
-        return render_template('attendant_reservation.html')
+        customers = User.query.filter_by(
+            role='customer',
+            is_active=True
+        ).order_by(User.first_name, User.last_name).all()
+
+        garages = Garage.query.order_by(
+            Garage.garage_name
+        ).all()
+
+        return render_template(
+            'attendant_reservation.html',
+            customers=customers,
+            garages=garages
+        )
+    
+    @app.route('/attendant/reservation/floors/<int:garage_id>')
+    @login_required
+    def get_attendant_garage_floors(garage_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        garage = db.session.get(Garage, garage_id)
+
+        if not garage:
+            return jsonify({'error': 'Garage not found.'}), 404
+
+        floors = GarageFloor.query.filter_by(
+            garage_id=garage_id
+        ).order_by(GarageFloor.floor_number).all()
+
+        return jsonify([
+            {
+                'floor_id': floor.floor_id,
+                'floor_name': floor.floor_name
+            }
+            for floor in floors
+        ])
+        
+    @app.route('/attendant/reservation/vehicles/<int:customer_id>')
+    @login_required
+    def get_attendant_customer_vehicles(customer_id):
+
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied.'}), 403
+
+        customer = User.query.filter_by(
+            id=customer_id,
+            role='customer',
+            is_active=True
+        ).first()
+
+        if not customer:
+            return jsonify({'error': 'Customer not found.'}), 404
+
+        vehicles = Vehicle.query.filter_by(
+            user_id=customer_id,
+            is_active=True
+        ).order_by(Vehicle.vehicle_id.desc()).all()
+
+        return jsonify([
+            {
+                'vehicle_id': vehicle.vehicle_id,
+                'license': vehicle.license,
+                'vehicle_type': vehicle.vehicle_type
+            }
+            for vehicle in vehicles
+        ])
+    
+    
+    
+    @app.route('/attendant/reservation/spots/<int:floor_id>')
+    @login_required
+    def get_attendant_available_spots(floor_id):
+        if current_user.role != 'attendant':
+            return jsonify({'error': 'Access denied'}), 403
+        
+        floor = db.session.get(GarageFloor, floor_id)
+
+        if not floor:
+            return jsonify({'error': 'Floor not found.'}), 404
+
+        vehicle_type = request.args.get('vehicle_type')
+        start_time = request.args.get('start_time')
+        end_time = request.args.get('end_time')
+
+        if not vehicle_type or not start_time or not end_time:
+            return jsonify({'error': 'Missing reservation details'}), 400
+
+        try:
+            start = datetime.strptime(start_time, '%Y-%m-%dT%H:%M')
+            end = datetime.strptime(end_time, '%Y-%m-%dT%H:%M')
+        except ValueError:
+            return jsonify({'error': 'Invalid date or time'}), 400
+
+        if start <= datetime.now():
+            return jsonify({'error': 'Start time must be in the future'}), 400
+
+        if end <= start:
+            return jsonify({'error': 'End time must be after start time'}), 400
+
+        
+        conflicting_spot_ids = db.session.query(
+            Reservation.spot_id
+        ).filter(
+            Reservation.reservation_status == 'Confirmed',
+            Reservation.start < end,
+            Reservation.end > start
+        ).subquery()
+
+        available_spots = ParkingSpot.query.filter(
+            ParkingSpot.floor_id == floor_id,
+            ParkingSpot.vehicle_type == vehicle_type,
+            ParkingSpot.status.in_(['Available', 'Reserved']),
+            ~ParkingSpot.id.in_(conflicting_spot_ids)
+        ).order_by(ParkingSpot.spot_number).all()
+        
+           
+
+        return jsonify([
+            {
+                'id': spot.id,
+                'spot_number': spot.spot_number
+            }
+            for spot in available_spots
+        ])
+        
+        
+    @app.route('/attendant/reservation/confirm', methods=['POST'])
+    @login_required
+    def confirm_attendant_reservation():
+
+        if current_user.role != 'attendant':
+            return jsonify({
+                'success': False,
+                'message': 'Unauthorized access.'
+            }), 403
+
+        attendant = Attendant.query.filter_by(
+            user_id=current_user.id
+        ).first()
+
+        if not attendant:
+            return jsonify({
+                'success': False,
+                'message': 'Attendant record not found.'
+            }), 404
+            
+        data = request.get_json()
+
+        if not data:
+            return jsonify({
+                'error': 'No reservation details received.'
+            }), 400
+
+        customer_type = data.get('customer_type')
+
+        garage_id = data.get('garage_id')
+        floor_id = data.get('floor_id')
+        spot_id = data.get('spot_id')
+
+        start_time = data.get('start_time')
+        end_time = data.get('end_time')
+
+        payment_method = data.get('payment_method')
+        payment_type = data.get('payment_type')
+        
+        customer_id = data.get('customer_id')
+        vehicle_id = data.get('vehicle_id')
+
+        walk_in_name = data.get('walk_in_name', '').strip()
+        walk_in_phone = data.get('walk_in_phone', '').strip()
+        vehicle_license = data.get('vehicle_license', '').strip().upper()
+        vehicle_type = data.get('vehicle_type')
+        
+        if customer_type not in ['registered', 'walk_in']:
+            return jsonify({
+                'error': 'Please select a valid customer type.'
+            }), 400
+            
+        try:
+            garage_id = int(garage_id)
+            floor_id = int(floor_id)
+            spot_id = int(spot_id)
+
+        except (TypeError, ValueError):
+            return jsonify({
+                'error': 'Please select a valid garage, floor and parking spot.'
+            }), 400
+            
+        if not start_time or not end_time:
+            return jsonify({
+                'error': 'Please select a reservation period.'
+            }), 400
+
+        try:
+            start_time = datetime.strptime(
+                start_time, '%Y-%m-%dT%H:%M'
+            )
+            end_time = datetime.strptime(
+                end_time, '%Y-%m-%dT%H:%M'
+            )
+
+        except ValueError:
+            return jsonify({
+                'error': 'Invalid reservation date or time.'
+            }), 400
+
+        if start_time < datetime.now():
+            return jsonify({
+                'error': 'The start date and time cannot be in the past.'
+            }), 400
+
+        if end_time <= start_time:
+            return jsonify({
+                'error': 'End date and time must be later than the start date and time.'
+            }), 400
+            
+        if payment_method not in ['Online', 'At Parking Lot']:
+            return jsonify({
+                'error': 'Please select a valid payment method.'
+            }), 400
+
+        if payment_method == 'Online':
+            allowed_payment_types = ['Card', 'Bank Transfer']
+        else:
+            allowed_payment_types = [
+                'Card',
+                'Cash',
+                'POS',
+                'Bank Transfer'
+            ]
+
+        if payment_type not in allowed_payment_types:
+            return jsonify({
+                'error': 'Please select a valid payment type.'
+            }), 400
+            
+        if customer_type == 'registered':
+
+            try:
+                customer_id = int(customer_id)
+                vehicle_id = int(vehicle_id)
+
+            except (TypeError, ValueError):
+                return jsonify({
+                    'error': 'Please select a valid customer and vehicle.'
+                }), 400
+
+            customer = User.query.filter_by(
+                id=customer_id,
+                role='customer',
+                is_active=True
+            ).first()
+
+            if not customer:
+                return jsonify({
+                    'error': 'Selected customer not found.'
+                }), 404
+
+            vehicle = Vehicle.query.filter_by(
+                vehicle_id=vehicle_id,
+                user_id=customer_id,
+                is_active=True
+            ).first()
+
+            if not vehicle:
+                return jsonify({
+                    'error': 'Selected vehicle does not belong to this customer.'
+                }), 404
+                
+        else:
+
+            if not walk_in_name or not walk_in_phone:
+                return jsonify({
+                    'error': 'Please enter the walk-in customer name and phone number.'
+                }), 400
+
+            if not vehicle_license:
+                return jsonify({
+                    'error': 'Please enter the vehicle license plate.'
+                }), 400
+
+            allowed_vehicle_types = [
+                'Regular Car',
+                'Motorcycle',
+                'Large Car'
+            ]
+
+            if vehicle_type not in allowed_vehicle_types:
+                return jsonify({
+                    'error': 'Please select a valid vehicle type.'
+                }), 400
+
+            existing_vehicle = Vehicle.query.filter_by(
+                license=vehicle_license
+            ).first()
+
+            if existing_vehicle:
+                return jsonify({
+                    'error': 'This vehicle license plate is already registered.'
+                }), 400 
+                
+        garage = db.session.get(Garage, garage_id)
+
+        if not garage:
+            return jsonify({
+                'error': 'Garage not found.'
+            }), 404
+
+        floor = db.session.get(GarageFloor, floor_id)
+
+        if not floor or floor.garage_id != garage.id:
+            return jsonify({
+                'error': 'Invalid floor selected for this garage.'
+            }), 400 
+            
+        spot = db.session.get(ParkingSpot, spot_id)
+
+        if not spot or spot.floor_id != floor.floor_id:
+            return jsonify({
+                'error': 'Invalid parking spot selected.'
+            }), 400
+
+        if spot.status not in ['Available', 'Reserved']:
+            return jsonify({
+                'error': 'This parking spot is not available.'
+            }), 400
+            
+        selected_vehicle_type = (
+            vehicle.vehicle_type
+            if customer_type == 'registered'
+            else vehicle_type
+        )
+
+        if spot.vehicle_type != selected_vehicle_type:
+            return jsonify({
+                'error': 'This parking spot is not suitable for the selected vehicle.'
+            }), 400
+            
+        conflict = Reservation.query.filter(
+            Reservation.spot_id == spot_id,
+            Reservation.reservation_status == 'Confirmed',
+            Reservation.start < end_time,
+            Reservation.end > start_time
+        ).first()
+
+        if conflict:
+            return jsonify({
+                'error': 'This parking spot is no longer available for the selected period. Please choose another spot.'
+            }), 409
+            
+        now = datetime.now()
+
+        parking_rate = ParkingRate.query.filter(
+            ParkingRate.effective_from <= now,
+            (ParkingRate.effective_to.is_(None)) |
+            (ParkingRate.effective_to > now)
+        ).order_by(
+            ParkingRate.effective_from.desc()
+        ).first()
+
+        if not parking_rate:
+            return jsonify({
+                'error': 'No active parking rate is currently available.'
+            }), 400
+            
+        duration_seconds = (end_time - start_time).total_seconds()
+        days = math.ceil(duration_seconds / 86400)
+
+        if selected_vehicle_type == 'Motorcycle':
+            daily_rate = parking_rate.rate_motorcycle
+        elif selected_vehicle_type == 'Regular Car':
+            daily_rate = parking_rate.rate_small
+        else:
+            daily_rate = parking_rate.rate_large
+
+        parking_fee = daily_rate * days
+        
+        ticket_reference = 'DAWN-' + secrets.token_hex(6).upper()
+
+        while Reservation.query.filter_by(
+            ticket_reference=ticket_reference
+        ).first():
+            ticket_reference = 'DAWN-' + secrets.token_hex(6).upper()
+    
+
+        try:
+            if customer_type == 'walk_in':
+                vehicle = Vehicle(
+                    user_id=None,
+                    license=vehicle_license,
+                    vehicle_type=vehicle_type
+                )
+
+                db.session.add(vehicle)
+                db.session.flush()
+                
+            reservation = Reservation(
+                ticket_reference=ticket_reference,
+                user_id=customer.id if customer_type == 'registered' else None,
+                spot_id=spot_id,
+                vehicle_id=vehicle.vehicle_id,
+                rate_id=parking_rate.id,
+                created_by=current_user.id,
+                start=start_time,
+                end=end_time,
+                walk_in_name=walk_in_name if customer_type == 'walk_in' else None,
+                walk_in_phone=walk_in_phone if customer_type == 'walk_in' else None,
+                reservation_status='Confirmed',
+                parking_fee=parking_fee
+            )
+
+            db.session.add(reservation)
+            db.session.flush()
+            
+            payment = Payment(
+                reserv_id=reservation.reserv_id,
+                amount=parking_fee,
+                payment_method=payment_method,
+                payment_type=payment_type,
+                payment_status='Pending',
+                payment_date=None,
+                recorded_by=None,
+                transaction_reference=None
+            )
+
+            db.session.add(payment)
+            
+            if customer_type == 'walk_in':
+                activity = ParkingActivity(
+                    reserv_id=reservation.reserv_id,
+                    checked_in_by=attendant.att_id,
+                    check_in_time=datetime.now()
+                )
+
+                db.session.add(activity)
+                spot.status = 'Occupied'
+
+            else:
+                spot.status = 'Reserved'
+                
+            db.session.commit()
+
+            return jsonify({
+                'message': 'Reservation created successfully.',
+                'ticket_reference': ticket_reference,
+                'parking_fee': float(parking_fee),
+                'created_at': reservation.created_at.strftime('%d %B %Y, %I:%M %p'),
+                'customer_type': customer_type
+            }), 201
+
+        except Exception:
+            db.session.rollback()
+
+            return jsonify({
+                'error': 'An error occurred while saving the reservation. Please try again.'
+            }), 500
+                
+                
+    
+    
+    
+    
+        
+    @app.route('/attendant/checkout', methods=['GET', 'POST'])
+    @login_required
+    def attendant_checkout():
+
+        if current_user.role != 'attendant':
+            return 'Access denied', 403
+
+        if request.method == 'POST':
+
+            ticket_reference = request.form.get(
+                'ticket_reference', ''
+            ).strip()
+
+            action = request.form.get('action')
+
+            reservation = Reservation.query.filter_by(
+                ticket_reference=ticket_reference
+            ).first()
+
+            if not reservation:
+                flash('No reservation found with that ticket reference.')
+                return redirect(url_for('attendant_checkout'))
+
+            if action == 'checkout':
+
+                activity = reservation.parking_activity
+
+                if not activity:
+                    flash('This reservation has not been checked in.')
+                    return redirect(url_for('attendant_checkout'))
+
+                if activity.check_out_time:
+                    flash('This reservation has already been checked out.')
+                    return redirect(url_for('attendant_checkout'))
+
+                attendant = Attendant.query.filter_by(
+                    user_id=current_user.id
+                ).first()
+
+                if not attendant:
+                    flash('Your attendant account could not be found.')
+                    return redirect(url_for('attendant_checkout'))
+                
+                try:
+                    activity.checked_out_by = attendant.att_id
+                    activity.check_out_time = datetime.now()
+
+                    reservation.reservation_status = 'Completed'
+
+                    # Check whether another active reservation uses this spot
+                    other_reservation = Reservation.query.filter(
+                        Reservation.spot_id == reservation.spot_id,
+                        Reservation.reserv_id != reservation.reserv_id,
+                        Reservation.reservation_status == 'Confirmed',
+                        Reservation.end > datetime.now(),
+                        ~Reservation.reserv_id.in_(
+                            db.session.query(ParkingActivity.reserv_id).filter(
+                                ParkingActivity.check_out_time.isnot(None)
+                            )
+                        )
+                    ).first()
+
+                    if other_reservation:
+                        reservation.spot.status = 'Reserved'
+                    else:
+                        reservation.spot.status = 'Available'
+
+                    db.session.commit()
+
+                    session['checkout_success'] = True
+                    return redirect(url_for('attendant_checkout'))
+
+                except Exception:
+                    db.session.rollback()
+                    flash('An error occurred while checking out the customer.')
+                    return redirect(url_for('attendant_checkout'))
+        
+
+            session['checkout_reservation_id'] = reservation.reserv_id
+
+            return redirect(url_for('attendant_checkout'))
+
+        reservation_id = session.pop('checkout_reservation_id', None)
+        checkout_success = session.pop('checkout_success', False)
+
+        reservation = None
+
+        if reservation_id:
+            reservation = db.session.get(Reservation, reservation_id)
+
+        return render_template(
+            'attendant_checkout.html',
+            reservation=reservation,
+            checkout_success=checkout_success
+        )
     
     @app.route('/admin/dashboard')
     @login_required

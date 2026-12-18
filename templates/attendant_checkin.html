@@ -23,7 +23,7 @@
         <span>DAWN LT.</span>
     </div>
 
-    <a href="{{ url_for('logout') }}">Log out</a>
+    
 
 </header>
 
@@ -37,6 +37,10 @@
     <section class="garage-glass-panel customer-booking-panel">
 
     <div class="garage-section active">
+
+        <a href="{{ url_for('attendant_dashboard') }}" class="back-to-vehicles">
+            <i data-lucide="arrow-left"></i>
+        </a>
 
         <h3 class="garage-subheading">Reservation Details</h3>
 
@@ -135,7 +139,33 @@
 
         </div>
 
-        {% if reservation.spot.status != 'Occupied' %}
+        {% if reservation.reservation_status == 'Completed' %}
+
+        <p class="checkin-completed-message">
+            This reservation has been completed.
+        </p>
+
+        {% elif reservation.reservation_status == 'Cancelled' %}
+
+        <p class="checkin-completed-message">
+            This reservation has been canceled.
+        </p>
+
+        {% elif reservation.reservation_status != 'Confirmed' %}
+
+        <p class="checkin-completed-message">
+            This reservation cannot be checked in.
+        </p>
+
+        {% elif reservation.parking_activity %}
+
+        <p class="checkin-completed-message">
+            Customer has already checked in.
+        </p>
+
+        {% else %}
+
+    
 
         <form method="POST">
             <input
@@ -148,10 +178,6 @@
                 Confirm Check-In
             </button>
         </form>
-
-        {% else %}
-
-        <p class="checkin-completed-message">Customer has already checked in.</p>
 
         {% endif %}
 
@@ -200,7 +226,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_checkout') }}">
     <span class="action-content">
         <span>Check Out</span>
         <span class="action-icon">
@@ -209,7 +235,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_reservation') }}">
     <span class="action-content">
         <span>Create Reservation</span>
         <span class="action-icon">
@@ -218,7 +244,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_activity') }}">
     <span class="action-content">
         <span>My Activity</span>
         <span class="action-icon">

@@ -9,27 +9,34 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/reservation.css') }}">
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_booking.css') }}">
+
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body class="reservation-page">
+<body class="reservation-page customer-booking-page">
 
     <header class="dashboard-header">
         <div class="dawn-logo">
             <span class="logo-box">D</span>
             <span>DAWN LT.</span>
         </div>
-
-        <a href="{{ url_for('logout') }}">Log out</a>
     </header>
 
-    <main class="dashboard-content">
+    <main class="dashboard-content customer-booking-content">
 
-        <h1>Create Reservation</h1>
-        <p>Register a new parking reservation for a customer.</p>
+        <div class="customer-booking-heading">
+            <h1>Create Reservation</h1>
+            <p>Register a new parking reservation for a customer.</p>
+        </div>
 
-        <section class="reservation-container">
+        <section class="reservation-container customer-booking-panel">
+            
 
+            <a href="{{ url_for('attendant_dashboard') }}" class="back-to-vehicles">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            
     <form method="POST">
 
         <h2>Customer Details</h2>
@@ -53,12 +60,18 @@
 
         <select id="customer_id" name="customer_id">
             <option value="">Select a Customer</option>
+
+            {% for customer in customers %}
+                <option value="{{ customer.id }}">
+                    {{ customer.first_name }} {{ customer.last_name }} (ID: {{ customer.id }})
+                </option>
+            {% endfor %}
         </select>
 
     </div>
 
 
-    <div id="walk-in-customer-fields">
+    <div id="walk-in-customer-fields" class="attendant-form-grid">
     
     <div class="form-group">
     <label for="walk_in_name">Customer Name</label>
@@ -96,7 +109,7 @@
 
     </div>
 
-    <div id="walk-in-vehicle-fields">
+    <div id="walk-in-vehicle-fields" class="attendant-form-grid">
 
         <div class="form-group">
             <label for="vehicle_license">Vehicle Registration Number</label>
@@ -122,75 +135,132 @@
 
 </div>
 
-    <h2>Parking Details</h2>
+    <h3 class="garage-subheading">Parking Details</h3>
 
-    <div class="form-group">
-        <label for="garage_id">Select Garage</label>
-        <select id="garage_id" name="garage_id" required>
-            <option value="">Select Garage</option>
-        </select>
+        <div class="parking-details-grid">
+
+            <div class="garage-form-group">
+
+                <label for="garage_id">Select Garage</label>
+
+                <select id="garage_id" name="garage_id" required>
+                    <option value="">Choose a garage</option>
+
+                    {% for garage in garages %}
+                        <option value="{{ garage.id }}">
+                            {{ garage.garage_name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
     </div>
 
-    <div class="form-group">
-        <label for="floor_id">Select Floor</label>
-        <select id="floor_id" name="floor_id" required>
-            <option value="">Select Floor</option>
-        </select>
-    </div>
+        <div class="garage-form-group">
 
-    <div class="form-group">
-        <label for="spot_id">Select Parking Spot</label>
-        <select id="spot_id" name="spot_id" required>
-            <option value="">Select Parking Spot</option>
-        </select>
-    </div>
+            <label for="floor_id">Select Floor</label>
 
-    <h2>Reservation Period</h2>
+            <select id="floor_id" name="floor_id" required disabled>
+                <option value="">Choose a floor</option>
+            </select>
 
-    <div class="form-group">
-        <label for="start">Start Date and Time</label>
-        <input
-            type="datetime-local"
-            id="start"
-            name="start"
-            required
-        >
         </div>
 
-    <div class="form-group">
-        <label for="end">End Date and Time</label>
-        <input
-            type="datetime-local"
-            id="end"
-            name="end"
-            required
-        >
+    </div>
+
+
+
+    
+
+    <!-- Reservation Period -->
+
+    <h3 class="garage-subheading">Reservation Period</h3>
+
+    <div class="reservation-period-grid">
+
+        <div class="garage-form-group">
+
+            <label for="start">Start Date and Time</label>
+
+            <input
+                type="datetime-local"
+                id="start"
+                name="start"
+                required
+            >
+
+        </div>
+
+        <div class="garage-form-group">
+
+            <label for="end">End Date and Time</label>
+
+            <input
+                type="datetime-local"
+                id="end"
+                name="end"
+                required
+            >
+
+        </div>
+
+    </div>
+
+    <div class="form-group parking-spot-group">
+        
+    <h3 class="garage-subheading">Parking Spot</h3>
+
+    <label for="parking-spot">Selected Parking Spot</label>
+
+        <div class="parking-spot-selector">
+            <input
+                type="text"
+                id="parking-spot"
+                placeholder="No parking spot selected"
+                readonly
+            >
+
+            <input
+                type="hidden"
+                id="selected-spot-id"
+                name="spot_id"
+            >
+
+            <button type="button" id="choose-spot-button" disabled>
+                Choose Spot
+            </button>
+        </div>
+
     </div>
 
     <h2>Payment Details</h2>
 
-    <div class="form-group">
-        <label for="payment_method">Payment Method</label>
-        <select id="payment_method" name="payment_method" required>
-            <option value="">Select Payment Method</option>
-            <option value="Online">Online Payment</option>
-            <option value="At Parking Lot">At Parking Lot</option>
-        </select>
-    </div>
+    <div class="payment-details-grid">
 
-    <div class="form-group">
-        <label for="payment_type">Payment Type</label>
-        <select id="payment_type" name="payment_type">
-            <option value="">Select Payment Type</option>
-            <option value="Online">Online</option>
-            <option value="Cash">Cash</option>
-            <option value="POS">POS</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-        </select>
+        <div class="form-group">
+            <label for="payment_method">Payment Method</label>
+            <select id="payment_method" name="payment_method" required>
+                <option value="">Select Payment Method</option>
+                <option value="Online">Online Payment</option>
+                <option value="At Parking Lot">At Parking Lot</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="payment_type">Payment Type</label>
+            <select id="payment_type" name="payment_type">
+                <option value="">Select Payment Type</option>
+                <option value="Card">Card</option>
+                <option value="Cash">Cash</option>
+                <option value="POS">POS</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+        </div>
+
     </div>
 
     <div class="reservation-form-actions">
-        <button type="button" id="proceed-reservation">
+        <button type="button" id="proceed-reservation" disabled>
             Proceed
         </button>
     </div>
@@ -200,7 +270,135 @@
 
 </section>
 
-    </main>
+
+    <!-- Parking Spot Selection Modal -->
+    <div class="parking-spot-modal" id="parking-spot-modal">
+
+        <div class="parking-spot-modal-content">
+
+            <div class="parking-spot-modal-header">
+                <h2>Available Parking Spots</h2>
+
+                <button type="button" id="close-spot-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="available-spots-list" id="available-spots-list">
+
+                <!-- Available parking spots will appear here -->
+
+            </div>
+
+        </div>
+
+
+    
+
+        </div>
+
+    <!-- Reservation Summary Modal -->
+    <div class="booking-summary-modal" id="booking-summary-modal">
+
+        <div class="booking-summary-modal-content">
+
+            <div class="booking-summary-modal-header">
+                <h2>Reservation Summary</h2>
+
+                <button type="button" id="close-summary-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <p class="booking-summary-description">
+                Please review your reservation details before confirming.
+            </p>
+
+            <div class="booking-summary-details" id="booking-summary-details">
+                <!-- Reservation details will appear here -->
+            </div>
+
+            <div class="booking-summary-actions">
+                <button type="button" id="back-to-booking">
+                    Back
+                </button>
+
+                <button type="button" id="confirm-booking">
+                    Confirm Booking
+                </button>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+        <!-- Reservation Confirmation Modal -->
+    <div class="booking-confirmation-modal"
+         id="booking-confirmation-modal"
+         data-dashboard-url="{{ url_for('attendant_dashboard') }}">
+
+        <div class="booking-confirmation-modal-content">
+
+            <div class="booking-confirmation-modal-header">
+                <h2>Booking Confirmed</h2>
+
+                <button type="button" id="close-confirmation-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="booking-confirmation-message">
+
+                <div class="confirmation-checkmark">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="checkmark-circle" cx="50" cy="50" r="46"></circle>
+                        <path class="checkmark-tick" d="M28 51 L43 66 L73 35"></path>
+                    </svg>
+                </div>
+
+                <p>Your reservation has been successfully created!</p>
+
+                <span>Ticket reference is:</span>
+
+                <strong id="ticket-reference">
+                    Will appear after booking is saved
+                </strong>
+
+                <button type="button" id="print-ticket">
+                    <i data-lucide="printer"></i>
+                    Print Ticket
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+        <!-- Printable Parking Ticket -->
+    <div class="parking-ticket" id="parking-ticket">
+
+        <div class="parking-ticket-header">
+            <h2>DAWN LT.</h2>
+            <p>Parking Reservation Ticket</p>
+        </div>
+
+        <div class="parking-ticket-details" id="parking-ticket-details">
+            <!-- Ticket details will appear here -->
+        </div>
+
+        <div class="parking-ticket-footer">
+            <p>Thank you for choosing DAWN LT.</p>
+        </div>
+
+    </div>
+
+
+
+</main>
 
     <!-- Floating Action Menu -->
 
@@ -217,7 +415,7 @@
             </span>
         </a>
 
-        <a href="#">
+        <a href="{{ url_for('attendant_checkout') }}">
             <span class="action-content">
                 <span>Check Out</span>
                 <span class="action-icon">
@@ -235,7 +433,7 @@
             </span>
         </a>
 
-        <a href="#">
+        <a href="{{ url_for('attendant_activity') }}">
             <span class="action-content">
                 <span>My Activity</span>
                 <span class="action-icon">
@@ -296,15 +494,15 @@ customerType.addEventListener('change', function () {
 
     } else if (customerType.value === 'walk_in') {
 
-        vehicleDetailsSection.style.display = 'contents';
+    vehicleDetailsSection.style.display = 'contents';
 
-        registeredCustomerFields.style.display = 'none';
-        walkInCustomerFields.style.display = 'contents';
+    registeredCustomerFields.style.display = 'none';
+    walkInCustomerFields.style.display = 'grid';
 
-        registeredVehicleFields.style.display = 'none';
-        walkInVehicleFields.style.display = 'contents';
+    registeredVehicleFields.style.display = 'none';
+    walkInVehicleFields.style.display = 'grid';
 
-    }
+}
 
 });
 </script>
@@ -314,6 +512,8 @@ customerType.addEventListener('change', function () {
 <script>
     lucide.createIcons();
 </script>
+
+<script src="{{ url_for('static', filename='js/attendant_reservation.js') }}"></script>
 
 </body>
 </html>

@@ -19,7 +19,7 @@
         <span>DAWN LT.</span>
     </div>
 
-    <a href="{{ url_for('logout') }}">Log out</a>
+
 
 </header>
 
@@ -35,7 +35,7 @@
         <p>Register customer arrivals.</p>
         </a>
 
-        <div class="action-card">
+        <a href="{{ url_for('attendant_checkout') }}" class="action-card">
             <h3>Check Out</h3>
             <p>Complete customer parking sessions.</p>
         </div>
@@ -65,7 +65,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_checkout') }}">
     <span class="action-content">
         <span>Check Out</span>
         <span class="action-icon">
@@ -83,7 +83,7 @@
     </span>
     </a>
 
-    <a href="#">
+    <a href="{{ url_for('attendant_activity') }}">
     <span class="action-content">
         <span>My Activity</span>
         <span class="action-icon">

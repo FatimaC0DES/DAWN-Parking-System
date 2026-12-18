@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Activity | Dawn Parking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_vehicles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_reservations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_booking.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="customer-dashboard customer-reservations-page">
+
+    <header class="dashboard-header">
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+
+        <div class="customer-reservation-heading">
+            <h1>My Activity</h1>
+            <p>View and manage your parking activities.</p>
+        </div>
+
+        <section class="garage-glass-panel customer-reservations-panel">
+
+            <div class="activity-toolbar">
+
+                <a href="{{ url_for('attendant_dashboard') }}" class="back-to-vehicles">
+                    <i data-lucide="arrow-left"></i>
+                </a>
+
+                <div class="activity-search">
+                    <i data-lucide="search"></i>
+                    <input
+                        type="text"
+                        id="activity-search-input"
+                        placeholder="Search ticket reference..."
+                        autocomplete="off"
+                    >
+                </div>
+
+            </div>
+
+            <div class="customer-reservations-list">
+
+                {% if created_reservations or check_ins or check_outs %}
+
+                    {% for reservation in created_reservations %}
+
+    <div class="customer-reservation-item">
+
+        <div class="reservation-info">
+
+            <div class="reservation-details">
+
+                <p class="reservation-detail">
+                    <span>Activity:</span>
+                    Reservation Created
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Ticket Reference:</span>
+                    {{ reservation.ticket_reference }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Garage:</span>
+                    {{ reservation.spot.floor.garage.garage_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Reservation Created At:</span>
+                    {{ reservation.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Floor:</span>
+                    {{ reservation.spot.floor.floor_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Parking Spot:</span>
+                    {{ reservation.spot.spot_number }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Reservation Date and Time:</span>
+                    From {{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}
+                    To {{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-status">
+                    {% if reservation.reservation_status == 'Cancelled' %}
+                        Cancelled
+                    {% elif reservation.reservation_status == 'Completed' %}
+                        Completed
+                    {% elif reservation.parking_activity %}
+                        Confirmed
+                    {% else %}
+                        Reserved
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="reservation-menu-container">
+
+            <button type="button" class="reservation-menu-button">
+                <i data-lucide="more-vertical"></i>
+            </button>
+
+            <div class="reservation-dropdown-menu">
+
+                {% if not reservation.parking_activity
+                    and reservation.reservation_status == 'Confirmed'
+                    and reservation.start > now %}
+
+                    <button
+                        type="button"
+                        class="cancel-reservation-button"
+                        data-reservation-id="{{ reservation.reserv_id }}"
+                        data-start="{{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}"
+                        data-end="{{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}"
+                    >
+                        <i data-lucide="x-circle"></i>
+                        <span>Cancel Reservation</span>
+                    </button>
+
+                {% elif reservation.parking_activity
+                    and not reservation.parking_activity.check_out_time %}
+
+                    <button
+                        type="button"
+                        class="undo-checkin-button"
+                        data-reservation-id="{{ reservation.reserv_id }}"
+                        data-ticket-reference="{{ reservation.ticket_reference }}"
+                        data-start="{{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}"
+                        data-end="{{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}"
+                    >
+                        <i data-lucide="undo-2"></i>
+                        <span>Undo</span>
+                    </button>
+
+                {% endif %}
+
+                <button
+                    type="button"
+                    class="print-receipt-button"
+                    data-reservation-id="{{ reservation.reserv_id }}"
+                >
+                    <i data-lucide="printer"></i>
+                    <span>Print Receipt</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+                    {% for activity in check_ins %}
+
+    <div class="customer-reservation-item">
+
+        <div class="reservation-info">
+
+            <div class="reservation-details">
+
+                <p class="reservation-detail">
+                    <span>Activity:</span>
+                    Check-In
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Ticket Reference:</span>
+                    {{ activity.reservation.ticket_reference }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Garage:</span>
+                    {{ activity.reservation.spot.floor.garage.garage_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Check-In Date and Time:</span>
+                    {{ activity.check_in_time.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Floor:</span>
+                    {{ activity.reservation.spot.floor.floor_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Parking Spot:</span>
+                    {{ activity.reservation.spot.spot_number }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Reservation Date and Time:</span>
+                    From {{ activity.reservation.start.strftime('%d %b %Y, %I:%M %p') }}
+                    To {{ activity.reservation.end.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-status">
+                    {% if activity.check_out_time %}
+                        Completed
+                    {% else %}
+                        Confirmed
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="reservation-menu-container">
+
+            <button type="button" class="reservation-menu-button">
+                <i data-lucide="more-vertical"></i>
+            </button>
+
+            <div class="reservation-dropdown-menu">
+
+                <button
+                    type="button"
+                    class="print-receipt-button"
+                    data-reservation-id="{{ activity.reservation.reserv_id }}"
+                >
+                    <i data-lucide="printer"></i>
+                    <span>Print Receipt</span>
+                </button>
+
+
+
+                {% if not activity.check_out_time %}
+                    <button
+                        type="button"
+                        class="undo-checkin-button"
+                        data-reservation-id="{{ activity.reservation.reserv_id }}"
+                        data-ticket-reference="{{ activity.reservation.ticket_reference }}"
+                        data-start="{{ activity.reservation.start.strftime('%d %b %Y, %I:%M %p') }}"
+                        data-end="{{ activity.reservation.end.strftime('%d %b %Y, %I:%M %p') }}"
+                    >
+                        <i data-lucide="undo-2"></i>
+                        <span>Undo Check-In</span>
+                    </button>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+                    {% for activity in check_outs %}
+
+    <div class="customer-reservation-item">
+
+        <div class="reservation-info">
+
+            <div class="reservation-details">
+
+                <p class="reservation-detail">
+                    <span>Activity:</span>
+                    Check-Out
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Ticket Reference:</span>
+                    {{ activity.reservation.ticket_reference }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Garage:</span>
+                    {{ activity.reservation.spot.floor.garage.garage_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Check-Out Date and Time:</span>
+                    {{ activity.check_out_time.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Floor:</span>
+                    {{ activity.reservation.spot.floor.floor_name }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Parking Spot:</span>
+                    {{ activity.reservation.spot.spot_number }}
+                </p>
+
+                <p class="reservation-detail">
+                    <span>Reservation Date and Time:</span>
+                    From {{ activity.reservation.start.strftime('%d %b %Y, %I:%M %p') }}
+                    To {{ activity.reservation.end.strftime('%d %b %Y, %I:%M %p') }}
+                </p>
+
+                <p class="reservation-status">
+                    Completed
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="reservation-menu-container">
+
+            <button type="button" class="reservation-menu-button">
+                <i data-lucide="more-vertical"></i>
+            </button>
+
+            <div class="reservation-dropdown-menu">
+
+                
+
+                <button
+                    type="button"
+                    class="undo-checkout-button"
+                    data-reservation-id="{{ activity.reservation.reserv_id }}"
+                    data-ticket-reference="{{ activity.reservation.ticket_reference }}"
+                    data-start="{{ activity.reservation.start.strftime('%d %b %Y, %I:%M %p') }}"
+                    data-end="{{ activity.reservation.end.strftime('%d %b %Y, %I:%M %p') }}"
+                >
+                    <i data-lucide="undo-2"></i>
+                    <span>Undo Check-Out</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="print-receipt-button"
+                    data-reservation-id="{{ activity.reservation.reserv_id }}"
+                >
+                    <i data-lucide="printer"></i>
+                    <span>Print Receipt</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+                {% else %}
+
+                    <div class="empty-reservations-message">
+                        <p class="empty-reservations-title">No activity</p>
+                        <p class="empty-reservations-description">
+                            Your parking activities will appear here.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+            <!-- Printable Parking Ticket -->
+        <div class="parking-ticket" id="parking-ticket">
+
+            <div class="parking-ticket-header">
+                <h2>DAWN LT.</h2>
+                <p>Parking Reservation Ticket</p>
+            </div>
+
+            <div class="parking-ticket-details" id="parking-ticket-details">
+            </div>
+
+            <div class="parking-ticket-footer">
+                <p>Thank you for choosing DAWN LT.</p>
+            </div>
+
+        </div>
+
+
+        <!-- Cancel Reservation Confirmation Modal -->
+        <div class="reservation-modal-overlay" id="cancel-reservation-modal">
+
+            <div class="reservation-confirmation-modal">
+
+                <button type="button" class="reservation-modal-close" id="cancel-modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <h2>Cancel Reservation?</h2>
+
+                <p>Are you sure you want to cancel this reservation?</p>
+
+                <p class="cancel-ticket-reference" id="cancel-ticket-reference"></p>
+                <p class="cancel-reservation-period" id="cancel-reservation-period"></p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="cancel-go-back">
+                        Go Back
+                    </button>
+
+                    <button type="button" id="confirm-cancellation">
+                        Confirm Cancellation
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Reservation Cancellation Success Modal -->
+        <div class="reservation-modal-overlay" id="cancellation-success-modal">
+
+            <div class="reservation-confirmation-modal cancellation-success-modal">
+
+                <button type="button" class="reservation-modal-close" id="cancellation-success-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <div class="success-icon">
+                    <i data-lucide="check"></i>
+                </div>
+
+                <h2>Reservation Cancelled!</h2>
+
+                <p>Your reservation has been successfully cancelled.</p>
+
+                <p>Any eligible refund will be processed accordingly.</p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="cancellation-success-continue">
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+                <!-- Undo Check-In Confirmation Modal -->
+        <div class="reservation-modal-overlay" id="undo-checkin-modal">
+
+            <div class="reservation-confirmation-modal">
+
+                <button type="button" class="reservation-modal-close" id="undo-checkin-modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <h2>Undo Check-In?</h2>
+
+                <p>Are you sure you want to undo this check-in?</p>
+
+                <p class="cancel-ticket-reference" id="undo-checkin-ticket-reference"></p>
+                <p class="cancel-reservation-period" id="undo-checkin-reservation-period"></p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="undo-checkin-go-back">
+                        Go Back
+                    </button>
+
+                    <button type="button" id="confirm-undo-checkin">
+                        Confirm Undo
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+                <!-- Undo Check-In Success Modal -->
+        <div class="reservation-modal-overlay" id="undo-checkin-success-modal">
+
+            <div class="reservation-confirmation-modal cancellation-success-modal">
+
+                <button type="button" class="reservation-modal-close" id="undo-checkin-success-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <div class="success-icon">
+                    <i data-lucide="check"></i>
+                </div>
+
+                <h2>Check-In Undone!</h2>
+
+                <p>The check-in has been successfully undone.</p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="undo-checkin-success-continue">
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Undo Check-Out Confirmation Modal -->
+<div class="reservation-modal-overlay" id="undo-checkout-modal">
+
+    <div class="reservation-confirmation-modal">
+
+        <button type="button" class="reservation-modal-close" id="undo-checkout-modal-close">
+            <i data-lucide="x"></i>
+        </button>
+
+        <h2>Undo Check-Out?</h2>
+
+        <p>Are you sure you want to undo this check-out?</p>
+
+        <p class="cancel-ticket-reference" id="undo-checkout-ticket-reference"></p>
+        <p class="cancel-reservation-period" id="undo-checkout-reservation-period"></p>
+
+        <div class="reservation-modal-actions">
+
+            <button type="button" id="undo-checkout-go-back">
+                Go Back
+            </button>
+
+            <button type="button" id="confirm-undo-checkout">
+                Confirm Undo
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Undo Check-Out Success Modal -->
+<div class="reservation-modal-overlay" id="undo-checkout-success-modal">
+
+    <div class="reservation-confirmation-modal cancellation-success-modal">
+
+        <button type="button" class="reservation-modal-close" id="undo-checkout-success-close">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="success-icon">
+            <i data-lucide="check"></i>
+        </div>
+
+        <h2>Check-Out Undone!</h2>
+
+        <p>The check-out has been successfully undone.</p>
+
+        <div class="reservation-modal-actions">
+
+            <button type="button" id="undo-checkout-success-continue">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+<script src="{{ url_for('static', filename='js/attendant_activity.js') }}"></script>
+
+</body>
+</html>

@@ -110,3 +110,109 @@ button:hover {
     font-size: 14px;
     margin-bottom: 20px;
 }
+
+
+/* Notification Popup */
+
+.notification-popup {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 2000;
+
+    width: 340px;
+    max-width: calc(100% - 30px);
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(99, 59, 130, 0.15);
+
+    animation: notificationEnter 0.45s ease forwards;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(112, 37, 245, 0.12);
+    color: #633b82;
+    border-radius: 50%;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h3 {
+    margin: 0 0 5px;
+    color: #633b82;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.notification-content p {
+    margin: 0;
+    color: #493852;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notification-close {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    margin: 0;
+    padding: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: #74677d;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.notification-close:hover {
+    background: rgba(112, 37, 245, 0.08);
+    border-radius: 50%;
+}
+
+
+@keyframes notificationEnter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .notification-popup {
+        top: 15px;
+        right: 15px;
+    }
+}
+

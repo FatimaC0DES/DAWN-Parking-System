@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_vehicles.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_reservations.css') }}">
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customer_booking.css') }}">
+   
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
@@ -59,23 +61,32 @@
                             </p>
 
                             <p class="reservation-detail">
+                                <span>Reservation Created At:</span>
+                                {{ reservation.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                            </p>
+
+                            <p class="reservation-detail">
                                 <span>Floor:</span>
                                 {{ reservation.spot.floor.floor_name }}
                             </p>
 
                             <p class="reservation-detail">
-                                <span>Spot:</span>
+                                <span>Parking Spot:</span>
                                 {{ reservation.spot.spot_number }}
                             </p>
 
                             <p class="reservation-detail">
-                                <span>Date and Time:</span>
+                                <span>Reservation Date and Time:</span>
                                 From {{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}
                                 To {{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}
                             </p>
 
                             <p class="reservation-status">
-                                {% if reservation.parking_activity %}
+                                {% if reservation.reservation_status == 'Cancelled' %}
+                                    Cancelled
+                                {% elif reservation.reservation_status == 'Completed' %}
+                                    Completed
+                                {% elif reservation.parking_activity %}
                                     Confirmed
                                 {% else %}
                                     Reserved
@@ -94,17 +105,31 @@
 
                         <div class="reservation-dropdown-menu">
 
-                            <button type="button" class="print-receipt-button">
-                                <i data-lucide="printer"></i>
-                                <span>Print Receipt</span>
-                            </button>
+    
 
-                            {% if not reservation.parking_activity %}
-                                <button type="button" class="cancel-reservation-button">
+                            {% if not reservation.parking_activity
+                                and reservation.reservation_status == 'Confirmed'
+                                and reservation.start > now %}
+                                <button
+                                        type="button"
+                                        class="cancel-reservation-button"
+                                        data-start="{{ reservation.start.strftime('%d %b %Y, %I:%M %p') }}"
+                                        data-end="{{ reservation.end.strftime('%d %b %Y, %I:%M %p') }}"
+                                    >
                                     <i data-lucide="x-circle"></i>
                                     <span>Cancel Reservation</span>
                                 </button>
                             {% endif %}
+
+
+                            <button
+                                type="button"
+                                class="print-receipt-button"
+                                data-reservation-id="{{ reservation.reserv_id }}"
+                            >
+                                <i data-lucide="printer"></i>
+                                <span>Print Receipt</span>
+                            </button>
 
                         </div>
 
@@ -129,6 +154,95 @@
 
 
         </section>
+
+        <!-- Printable Parking Ticket -->
+        <div class="parking-ticket" id="parking-ticket">
+
+            <div class="parking-ticket-header">
+                <h2>DAWN LT.</h2>
+                <p>Parking Reservation Ticket</p>
+            </div>
+
+            <div class="parking-ticket-details" id="parking-ticket-details">
+                <!-- Ticket details will be populated here -->
+            </div>
+
+            <div class="parking-ticket-footer">
+                <p>Thank you for choosing DAWN LT.</p>
+            </div>
+
+        </div>
+
+
+        <!-- Cancel Reservation Confirmation Modal -->
+        <div class="reservation-modal-overlay" id="cancel-reservation-modal">
+
+            <div class="reservation-confirmation-modal">
+
+                <button type="button" class="reservation-modal-close" id="cancel-modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <h2>Cancel Reservation?</h2>
+
+                <p>
+                    Are you sure you want to cancel this reservation?
+                </p>
+
+                <p class="cancel-ticket-reference" id="cancel-ticket-reference"></p>
+                <p class="cancel-reservation-period" id="cancel-reservation-period"></p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="cancel-go-back">
+                        Go Back
+                    </button>
+
+                    <button type="button" id="confirm-cancellation">
+                        Confirm Cancellation
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Reservation Cancellation Success Modal -->
+        <div class="reservation-modal-overlay" id="cancellation-success-modal">
+
+            <div class="reservation-confirmation-modal cancellation-success-modal">
+
+                <button type="button" class="reservation-modal-close" id="cancellation-success-close">
+                    <i data-lucide="x"></i>
+                </button>
+
+                <div class="success-icon">
+                    <i data-lucide="check"></i>
+                </div>
+
+                <h2>Reservation Cancelled!</h2>
+
+                <p>
+                    Your reservation has been successfully cancelled.
+                </p>
+
+                <p>
+                    Any eligible refund will be processed accordingly.
+                </p>
+
+                <div class="reservation-modal-actions">
+
+                    <button type="button" id="cancellation-success-continue">
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
 
     </main>

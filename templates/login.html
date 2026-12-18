@@ -6,17 +6,32 @@
     <title>Login | Dawn Parking</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 
+    <script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
 
 <body>
 
     <main class="login-container">
-        {% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <p class="flash-message">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+        <div class="notification-popup">
+            <div class="notification-icon">
+                <i data-lucide="check-circle"></i>
+            </div>
+
+            <div class="notification-content">
+                <h3>{{ category|capitalize }}</h3>
+                <p>{{ message }}</p>
+            </div>
+
+            <button type="button" class="notification-close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+    {% endfor %}
+{% endif %}
 {% endwith %}
 
         <h1>Login</h1>
@@ -53,6 +68,27 @@
         </form>
 
     </main>
+
+
+    <script>
+    // Display Lucide icons
+    lucide.createIcons();
+
+    // Close notification manually
+    document.querySelectorAll('.notification-close').forEach(button => {
+        button.addEventListener('click', function () {
+            this.closest('.notification-popup').remove();
+        });
+    });
+
+    // Automatically dismiss notifications after 5 seconds
+    document.querySelectorAll('.notification-popup').forEach(notification => {
+        setTimeout(() => {
+            notification.remove();
+        }, 5000);
+    });
+</script>
+
 
 </body>
 </html>

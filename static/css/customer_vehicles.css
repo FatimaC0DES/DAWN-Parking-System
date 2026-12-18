@@ -268,7 +268,7 @@
     align-items: center;
     gap: 7px;
     width: fit-content;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
     color: #693b8b;
     font-size: 14px;
     font-weight: 600;
@@ -283,7 +283,7 @@
 .back-to-vehicles i {
     width: 17px;
     height: 17px;
-    margin-bottom: 20px;
+    
 }
 
 
