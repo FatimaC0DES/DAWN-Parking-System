@@ -8,46 +8,89 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 
 <body class="admin-dashboard">
 
     <header class="dashboard-header">
-        <div class="dawn-logo">
-            <span class="logo-box">D</span>
-            <span>DAWN LT.</span>
+
+    <div class="dawn-logo">
+        <span class="logo-box">D</span>
+        <span>DAWN LT.</span>
+    </div>
+
+    <div class="header-tools">
+
+        <!-- Notification Icon -->
+        <button type="button" class="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="dashboard-search">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search...">
         </div>
 
-        <a href="{{ url_for('logout') }}">Log out</a>
-    </header>
+    </div>
+
+</header>
 
 <main class="dashboard-content">
 
-    <h1>Admin Dashboard</h1>
-    <p>Welcome to Dawn Parking Administration!</p>
+    <h1 class="welcome-heading">
+        Welcome, Admin!
+        <i class="fa-regular fa-hand"></i>
+    </h1>
+
+<p>Your Dawn administration dashboard...</p>
 
     <section class="dashboard-actions">
 
         <a href="{{ url_for('admin_garages') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-warehouse"></i>
+            </div>
+
             <h3>Garage Management</h3>
-            <p>Create and manage parking garages.</p>
+            <p>create and manage parking garages.</p>
+
         </a>
 
         <a href="{{ url_for('admin_parking_spots') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-square-parking"></i>
+            </div>
+
             <h3>Parking Spot Management</h3>
-            <p>Manage parking spaces and their availability.</p>
+            <p>manage parking spaces and their availability</p>
+
         </a>
 
         <a href="{{ url_for('create_attendant') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
             <h3>Users Management</h3>
-            <p>Create and Manage Users.</p>
+            <p>create and manage users</p>
+
         </a>
 
         <a href="#" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+
             <h3>Parking Rate Management</h3>
-            <p>Set and manage parking rates.</p>
+            <p>set and manage parking rates</p>
+
         </a>
 
         

@@ -216,3 +216,24 @@ button:hover {
     }
 }
 
+
+
+/* Forgot Password Link */
+
+.forgot-password {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.forgot-password a {
+    color: #693b8b;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.forgot-password a:hover {
+    color: #8b3b3b;
+    text-decoration: underline;
+}

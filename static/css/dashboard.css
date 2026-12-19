@@ -542,6 +542,243 @@ body {
 
 
 
+/* Dashboard Header Tools */
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Dashboard Search Bar */
+
+.dashboard-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: clamp(180px, 22vw, 320px);
+    padding: 10px 13px;
+
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 1px 4px rgba(112, 37, 245, 0.03);
+}
+
+.dashboard-search i,
+.dashboard-search svg {
+    width: 18px;
+    height: 18px;
+    color: #633b82;
+    flex-shrink: 0;
+}
+
+.dashboard-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #633b82;
+    font-size: 13px;
+}
+
+.dashboard-search input::placeholder {
+    color: #74677d;
+}
+
+/* Notification Bell */
+
+.notification-button {
+    width: 38px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+
+    color: #74677d;
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                color 0.25s ease;
+}
+
+.notification-button:hover {
+    transform: translateY(-2px);
+    color: #633b82;
+}
+
+.notification-button svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 2;
+    filter: drop-shadow(0 2px 2px rgba(112, 37, 245, 0.2));
+}
 
 
 
+
+/* Welcome Heading */
+
+.welcome-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome-heading .fa-hand {
+    color: #c095ff;
+    font-size: 25px;
+    transform: rotate(25deg);
+}
+
+
+/* Dashboard Activity Card Icons */
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    color: #b381ff;
+    font-size: 32px;
+}
+
+.card-icon > i {
+    font-size: 32px;
+}
+
+/* My Vehicles - Multiple Icons */
+
+/* My Vehicles - Grouped Icons */
+
+.vehicle-card-icons {
+    width: 145px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    margin-bottom: 18px;
+
+    background: rgba(112, 37, 245, 0.07);
+    border: 1px solid rgba(112, 37, 245, 0.25);
+    border-radius: 15px;
+}
+
+.vehicle-card-icons i {
+    font-size: 23px;
+}
+
+
+/* My Vehicles - One Shared Outline */
+
+.card-icon.vehicle-card-icons {
+    width: 145px;
+    min-width: 145px;
+    height: 52px;
+    padding: 0 12px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    background: rgba(112, 37, 245, 0.07);
+    border: 1px solid rgba(112, 37, 245, 0.25);
+    border-radius: 15px;
+}
+
+.card-icon.vehicle-card-icons i {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    font-size: 23px;
+}
+
+.card-icon > svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2;
+}
+
+.action-card p {
+    font-size: 15px;
+}
+
+
+
+/* Outlined Dashboard Activity Icons */
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    background: rgba(112, 37, 245, 0.07);
+    border: 1px solid rgba(112, 37, 245, 0.25);
+    border-radius: 15px;
+
+    color: #b381ff;
+    font-size: 25px;
+}
+
+.card-icon > i {
+    font-size: 25px;
+}
+
+.card-icon > svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 2;
+}
+
+/* Floating Menu Background Overlay */
+
+.floating-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    background: rgba(41, 35, 49, 0.08);
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+.floating-menu-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}

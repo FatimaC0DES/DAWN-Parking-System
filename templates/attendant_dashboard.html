@@ -8,41 +8,88 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 <body>
 
     <header class="dashboard-header">
 
-    <div class="dawn-logo">
-        <span class="logo-box">D</span>
-        <span>DAWN LT.</span>
-    </div>
+        <div class="dawn-logo">
+            <span class="logo-box">D</span>
+            <span>DAWN LT.</span>
+        </div>
 
+        <div class="header-tools">
 
+            <!-- Notification Icon -->
+            <button type="button" class="notification-button" aria-label="Notifications">
+                <i data-lucide="bell"></i>
+            </button>
 
-</header>
+            <!-- Search Bar -->
+            <div class="dashboard-search">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+
+        </div>
+
+    </header>
 
 <main class="dashboard-content">
 
-    <h1>Parking Attendant Dashboard</h1>
-    <p>Welcome to Dawn Parking!</p>
+    <h1 class="welcome-heading">
+        Welcome, Attendant!
+        <i class="fa-regular fa-hand"></i>
+    </h1>
+
+    <p>Your Dawn attendant dashboard...</p>
 
     <section class="dashboard-actions">
 
         <a href="{{ url_for('attendant_checkin') }}" class="action-card">
-        <h3>Check In</h3>
-        <p>Register customer arrivals.</p>
+
+            <div class="card-icon">
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </div>
+
+            <h3>Check In</h3>
+            <p>Register customer arrivals.</p>
+
         </a>
 
         <a href="{{ url_for('attendant_checkout') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
             <h3>Check Out</h3>
-            <p>Complete customer parking sessions.</p>
-        </div>
+            <p>complete customer parking sessions</p>
+
+        </a>
 
         <a href="{{ url_for('attendant_reservation') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+
             <h3>Create Reservation</h3>
-            <p>Make bookings for customers.</p>
+            <p>make bookings for customers</p>
+
+        </a>
+
+        <a href="{{ url_for('attendant_activity') }}" class="action-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+
+            <h3>My Activity</h3>
+            <p>View and manage your parking activities.</p>
+
         </a>
 
     </section>

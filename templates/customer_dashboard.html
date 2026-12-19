@@ -9,41 +9,93 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body class="customer-dashboard">
 
         <header class="dashboard-header">
+
             <div class="dawn-logo">
                 <span class="logo-box">D</span>
                 <span>DAWN LT.</span>
+            </div>
+
+            <div class="header-tools">
+
+                <!-- Notification Icon -->
+                <button type="button" class="notification-button" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <!-- Search Bar -->
+                <div class="dashboard-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                
+
             </div>
 
         </header>
 
         <main class="dashboard-content">
 
-            <h1>Your Dashboard</h1>
-            <p>Welcome to Dawn Parking!</p>
+            <h1 class="welcome-heading">
+                Welcome!
+                <i class="fa-regular fa-hand"></i>
+            </h1>
+
+            <p>Your Dawn dahsboard is all set...</p>
 
             <section class="dashboard-actions">
 
                 <a href="{{ url_for('customer_booking') }}" class="action-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+
                     <h3>Book Parking Spot</h3>
-                    <p>Find and reserve your preferred parking space.</p>
+                    <p>find and reserve your preferred parking space</p>
+
                 </a>
 
                 <a href="{{ url_for('customer_vehicles') }}" class="action-card">
+
+                    <div class="card-icon vehicle-card-icons">
+                        <i class="fa-solid fa-car"></i>
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+
                     <h3>My Vehicles</h3>
-                    <p>View and manage your registered vehicles.</p>
+                    <p>view and manage your registered vehicles</p>
+
                 </a>
 
                 <a href="{{ url_for('customer_reservations') }}" class="action-card">
+
+                    <div class="card-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
                     <h3>My Reservations</h3>
-                    <p>View and manage your parking reservations.</p>
+                    <p>view and manage your parking reservations</p>
+
                 </a>
 
-                
+                <a href="#" class="action-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h3>Help &amp; Support</h3>
+                    <p>get assistance and find answers to your questions</p>
+
+                </a>
 
             </section>
 

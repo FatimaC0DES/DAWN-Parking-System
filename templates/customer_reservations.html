@@ -245,6 +245,59 @@
 
 
 
+
+        <!-- Floating Action Menu -->
+
+<div class="floating-menu">
+
+    <div class="floating-actions">
+
+        <a href="{{ url_for('customer_booking') }}">
+            <span class="action-content">
+                <span>Book Parking Spot</span>
+                <span class="action-icon">
+                    <i data-lucide="car-front"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('customer_vehicles') }}">
+            <span class="action-content">
+                <span>My Vehicles</span>
+                <span class="action-icon">
+                    <i data-lucide="car"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('customer_reservations') }}">
+            <span class="action-content">
+                <span>My Reservations</span>
+                <span class="action-icon">
+                    <i data-lucide="calendar-days"></i>
+                </span>
+            </span>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <span class="action-content">
+                <span>Log Out</span>
+                <span class="action-icon">
+                    <i data-lucide="power"></i>
+                </span>
+            </span>
+        </a>
+
+    </div>
+
+    <button class="floating-home-button" type="button">
+        <i data-lucide="house"></i>
+    </button>
+
+</div>
+
+
+
     </main>
     
 
@@ -260,6 +313,7 @@
 
 <script src="{{ url_for('static', filename='js/customer_reservations.js') }}"></script>
 
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 </body>
 </html>
 

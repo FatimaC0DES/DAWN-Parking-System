@@ -20,8 +20,6 @@
         <span>DAWN LT.</span>
     </div>
 
-    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
-
 </header>
 
 
@@ -29,6 +27,12 @@
 <main class="garage-content">
 
     <section class="garage-glass-panel">
+
+        <a href="{{ url_for('admin_dashboard') }}"
+            class="back-to-vehicles"
+            aria-label="Back to Admin Dashboard">
+                <i data-lucide="arrow-left"></i>
+        </a>
 
         <nav class="garage-tabs">
             <button type="button" class="garage-tab active" id="create-tab">
